@@ -1,837 +1,195 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-Hans">
 <head>
-    <meta http-equiv="refresh" content="0; url=https://jiyouhai.github.io/tju-math-guide/1foreword/" />
-    <title>天大数学系本科生指北</title>
-    <style>
-        .parent {
-    font-weight: bold;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>天津大学数学系本科学习资料与笔记归档 · Undergraduate Mathematics Archive</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="天津大学数学系本科阶段学习资料、课程笔记、教材与试卷的双语归档，提供本地 PDF.js 阅读入口。">
+  <link rel="canonical" href="https://zhouyi-xiaoxiao.github.io/my-math-notes/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="天津大学数学系本科学习资料与笔记归档">
+  <meta property="og:description" content="Undergraduate Mathematics Archive · Tianjin University (2021–2025)">
+  <meta property="og:url" content="https://zhouyi-xiaoxiao.github.io/my-math-notes/">
+  <meta property="og:site_name" content="Zhouyi Xiaoxiao · Mathematics Archive">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="天津大学数学系本科学习资料与笔记归档">
+  <meta name="twitter:description" content="A bilingual scholarly archive of undergraduate mathematics study materials.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"天津大学数学系本科学习资料与笔记归档","description":"A bilingual archive of Tianjin University undergraduate mathematics study materials.","url":"https://zhouyi-xiaoxiao.github.io/my-math-notes/","author":{"@type":"Person","@id":"https://zhouyixiaoxiao.com/#person","name":"Zhouyi Xiaoxiao","alternateName":"周易潇潇","url":"https://zhouyixiaoxiao.com/","sameAs":["https://github.com/zhouyi-xiaoxiao","https://www.linkedin.com/in/zhouyixiaoxiao/"]}}</script>
+  <style>
+:root {
+  --paper: #F5F4F0;
+  --plate: #FBFAF7;
+  --ink: #15130F;
+  --muted: #57534C;
+  --rule: #D9D5CC;
+  --accent: #B8321B;
+  --max: 1180px;
 }
-
-.child {
-    font-weight: normal;
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); font-family: "Noto Serif SC", "Songti SC", Georgia, serif; line-height: 1.65; }
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover, a:focus-visible { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { width: min(calc(100% - 48px), var(--max)); margin: 0 auto; }
+.mono, .eyebrow, .chip, .meta, .filter-label, .count, .file-type, .page-count { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+.eyebrow { color: var(--accent); letter-spacing: .11em; text-transform: uppercase; font-size: .74rem; }
+.site-header { border-bottom: 1px solid var(--rule); padding: 28px 0 22px; }
+.header-grid { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 28px; }
+h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.18; }
+h1 { max-width: 760px; font-size: clamp(2.05rem, 4.8vw, 4.25rem); letter-spacing: -.045em; }
+.subtitle { color: var(--muted); margin: 12px 0 0; font-size: clamp(.95rem, 1.8vw, 1.15rem); }
+.status { border: 1px solid var(--ink); padding: 10px 13px; max-width: 300px; font-size: .69rem; line-height: 1.5; letter-spacing: .08em; }
+.hero { padding: 46px 0 38px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, .8fr); gap: 56px; align-items: start; }
+.hero h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); margin-bottom: 15px; }
+.hero p { color: var(--muted); max-width: 70ch; margin: 0 0 14px; }
+.note { border-top: 2px solid var(--ink); padding-top: 12px; color: var(--muted); font-size: .91rem; }
+.note strong { color: var(--ink); font-weight: 500; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stat { padding: 16px 12px 15px 0; border-right: 1px solid var(--rule); }
+.stat + .stat { padding-left: 15px; }
+.stat:last-child { border-right: 0; }
+.stat-value { display: block; font-size: 1.45rem; }
+.stat-label { display: block; color: var(--muted); font-size: .75rem; margin-top: 3px; }
+.archive { padding: 12px 0 80px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; border-top: 2px solid var(--ink); padding-top: 14px; margin-bottom: 22px; }
+.section-head h2 { font-size: 1.75rem; }
+.count { color: var(--muted); font-size: .78rem; }
+.controls { background: var(--plate); border: 1px solid var(--rule); padding: 18px; margin-bottom: 20px; }
+.search-label { display: block; color: var(--muted); font-size: .82rem; margin-bottom: 7px; }
+#search { width: 100%; min-height: 46px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: 9px 12px; font: inherit; font-size: 1rem; }
+#search::placeholder { color: #6e6961; }
+.control-row { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; margin-top: 16px; }
+.filter-block { min-width: 0; flex: 1 1 270px; }
+.filter-label { display: block; color: var(--muted); font-size: .7rem; letter-spacing: .09em; margin-bottom: 8px; }
+.tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }
+.tab { flex: 0 0 auto; border: 1px solid var(--rule); background: transparent; color: var(--ink); padding: 7px 10px; cursor: pointer; font: inherit; font-size: .82rem; white-space: nowrap; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--plate); border-color: var(--ink); }
+.type-tabs .tab { padding-inline: 13px; }
+.catalogue-shell { background: var(--plate); border-top: 2px solid var(--ink); }
+.catalogue { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.catalogue th { text-align: left; color: var(--muted); font: 500 .69rem "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; padding: 12px 13px; border-bottom: 1px solid var(--rule); }
+.catalogue td { padding: 15px 13px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.catalogue tbody tr:last-child td { border-bottom: 0; }
+.catalogue th:nth-child(1) { width: 43%; } .catalogue th:nth-child(2) { width: 22%; } .catalogue th:nth-child(3) { width: 11%; } .catalogue th:nth-child(4) { width: 24%; }
+.file-name { overflow-wrap: anywhere; font-size: .98rem; line-height: 1.45; }
+.file-sub { color: var(--muted); font-size: .76rem; margin-top: 3px; }
+.category-zh { font-size: .9rem; } .category-en { color: var(--muted); font-size: .75rem; }
+.meta { color: var(--muted); font-size: .75rem; white-space: nowrap; }
+.file-type { display: inline-block; color: var(--accent); font-size: .7rem; letter-spacing: .08em; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.links a { font-size: .82rem; font-weight: 500; white-space: nowrap; }
+.links a[download]::after { content: " ↓"; text-decoration: none; }
+.empty { padding: 30px 13px; color: var(--muted); text-align: center; }
+.history { margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 16px; }
+.history summary { cursor: pointer; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+.history p, .history li { color: var(--muted); font-size: .86rem; }
+.history ul { margin-bottom: 0; }
+.colophon { border-top: 1px solid var(--rule); padding: 23px 0 36px; color: var(--muted); font-size: .82rem; }
+.colophon-grid { display: flex; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+.colophon p { margin: 0; max-width: 75ch; }
+.colophon nav { display: flex; gap: 16px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .wrap { width: min(calc(100% - 30px), var(--max)); }
+  .header-grid, .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+  .status { max-width: none; width: fit-content; }
+  .hero { padding-top: 30px; }
+  .catalogue, .catalogue thead, .catalogue tbody, .catalogue tr, .catalogue td { display: block; }
+  .catalogue thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .catalogue tr { padding: 16px 13px 17px; border-bottom: 1px solid var(--rule); }
+  .catalogue tbody tr:last-child { border-bottom: 0; }
+  .catalogue td { padding: 0; border: 0; }
+  .catalogue td + td { margin-top: 8px; }
+  .catalogue td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font: .65rem "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+  .links { gap: 6px 13px; }
 }
-.opened {
-    list-style-type: none;
+@media (max-width: 420px) {
+  .wrap { width: min(calc(100% - 24px), var(--max)); }
+  h1 { font-size: 2.05rem; }
+  .stats { grid-template-columns: 1fr 1fr 1fr; }
+  .stat-value { font-size: 1.15rem; }
+  .stat-label { font-size: .66rem; }
+  .controls { padding: 13px; }
 }
-
-
-#toggleButton {
-position: fixed;
-top: 10px;
-right: 10px;
-width: 50px;
-height: 50px;
-border-radius: 50%;
-background-color: #ccc;
-border: none;
-z-index: 9999; /* 确保按钮始终在其他内容之上 */
-}
-
-        #toggleButton:hover {
-            background-color: #999;  
-            cursor: pointer;  
-        }
-        #toc.minimized {
-            width: 0px;
-            height: 0px;
-            overflow: hidden;
-        }
-
-/* Desktop version */
-#menu {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 0;
-    overflow-x: hidden;
-    transition: width 0.5s;
-    background-color: white; /* Adding a background color to prevent seeing the content behind */
-    color: black; /* Making the text color black */
-    font-size: 1em; /* Adjust as needed */
-}
-
-#menu a {
-    text-decoration: none; /* Removing the underline */
-    color: black; /* Making the link color black */
-}
-
-#menu.open {
-    width: 20%;
-}
-
-#content {
-    transition: margin-left 0.5s;
-    font-size: 1em; /* Adjust as needed */
-}
-
-#content.full-screen {
-    margin-left: 0;
-}
-
-#content.not-full-screen {
-    margin-left: 20%;
-}
-
-/* Mobile version */
-@media screen and (max-width: 600px) {
-    #menu {
-        position: fixed;
-        top: 0;
-        left: 0;
-        font-size: 2em; /* Adjust as needed */
-        width: 0; /* Making the width 0 when the menu is closed */
-    }
-
-    #content {
-        font-size: 1.5em; /* Adjust as needed */
-    }
-}
-
-
-#menuToggle {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    cursor: pointer;
-    /* 更多样式... */
-}
-
-#menuToggle span {
-    display: block;
-    width: 33px;
-    height: 4px;
-    margin: 6px auto;
-    transition: all 0.3s;
-    background-color: #333;
-}
-        #searchButton {
-    position: fixed;
-    top: 10px;
-    right: 70px;
-    font-size: 30px;
-    background: none;
-    border: none;
-}
-
-#searchInput {
-    position: fixed;
-    top: 10px;
-    right: 70px;
-    font-size: 18px;
-    padding: 2px;
-}
-        #toggleButton, #modeSwitch, #searchButton {
-    position: fixed;
-    top: 10px;
-    width: 50px;
-    height: 50px;
-    border: none;
-    font-size: 1.5rem;
-    background: none;
-}
-
-#modeSwitch {
-    right: 10px;
-}
-
-#searchButton {
-    right: 70px;
-}
-
-#searchDiv {
-    position: fixed;
-    top: 60px;
-    right: 70px;
-    background-color: #fff;
-}
-
-#searchResult {
-    list-style-type: none;
-    padding: 0;
-}
-/* 夜间模式样式 */
-body.dark-mode {
-    background-color: #1a1b2f; /* 深蓝灰色 */
-    color: #fff;
-}
-
-body.dark-mode #toc, body.dark-mode #content {
-    background-color: #1a1b2f; /* 更改目录和内容的背景颜色 */
-}
-
-body.dark-mode a {
-    color: #0ff; /* 保持链接颜色不变 */
-}
-
-body.dark-mode #themeSwitch::before {
-    content: "🌞"; /* 当处于夜间模式时，主题切换按钮显示太阳图标 */
-}
-
-/* 白天模式样式 */
-body.light-mode {
-    background-color: #fff; /* 白色 */
-    color: #000;
-}
-
-body.light-mode #toc, body.light-mode #content {
-    background-color: #fff; /* 更改目录和内容的背景颜色 */
-}
-
-body.light-mode a {
-    color: #00f; /* 保持链接颜色不变 */
-}
-
-body.light-mode #themeSwitch::before {
-    content: "🌙"; /* 当处于白天模式时，主题切换按钮显示月亮图标 */
-}
-
-body.full-screen {
-    width: 100%;
-    overflow: auto;
-}
-
-  #header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            display: flex;
-            justify-content: flex-end;
-            background-color: rgba(255, 255, 255, 0.8);
-        }
-
-        #header button {
-            margin: 10px;
-        }
-         @media screen and (max-width: 600px) {
-            #header button {
-                font-size: 3rem;
-            }
-        }
-body.menu-open {
-    padding-left: 300px;  /* 需要调整，以适应你的菜单宽度 */
-}
-#toc {
-    position: fixed;
-    top: 0;
-    left: -300px;  /* 需要调整，以适应你的菜单宽度 */
-    width: 300px;  /* 需要调整，以适应你的菜单宽度 */
-    height: 100%;
-    overflow: auto;
-    transition: left 0.3s ease;
-}
-body.menu-open #toc {
-    left: 0;
-}
-#toc ul {
-    list-style-type: none;
-    padding: 0;
-}
-#toc li:before {
-    content: "> ";
-}
-        #menu {
-    transition: transform 0.3s ease-in-out;
-    transform: translateX(-100%);
-}
-
-#menu.open {
-    transform: translateX(0);
-}
-
-#menu ul {
-    padding-left: 0;
-}
-
-#menu ul ul {
-    padding-left: 0;
-}
-
-#menu li:before {
-    content: "> ";
-}
-
-    </style>
-    <script src="https://unpkg.com/lunr/lunr.js"></script>
-<link rel="canonical" href="https://zhouyi-xiaoxiao.github.io/my-math-notes/">
-<meta name="description" content="Chinese undergraduate mathematics guide with a PDF study collection and a PDF.js reader entry point.">
-<meta property="og:type" content="website"><meta property="og:title" content="Tianjin University Mathematics Notes"><meta property="og:description" content="Chinese undergraduate mathematics guide with a PDF study collection and a PDF.js reader entry point."><meta property="og:url" content="https://zhouyi-xiaoxiao.github.io/my-math-notes/"><meta property="og:site_name" content="Mathematics Notes"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Tianjin University Mathematics Notes"><meta name="twitter:description" content="Chinese undergraduate mathematics guide with a PDF study collection and a PDF.js reader entry point."><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Tianjin University Mathematics Notes", "description": "Chinese undergraduate mathematics guide with a PDF study collection and a PDF.js reader entry point.", "url": "https://zhouyi-xiaoxiao.github.io/my-math-notes/", "author": {"@type": "Person", "@id": "https://zhouyixiaoxiao.com/#person", "name": "Zhouyi Xiaoxiao", "alternateName": ["Xiaoxiao Zhouyi", "周易潇潇"], "url": "https://zhouyixiaoxiao.com/", "jobTitle": "PhD Researcher & R&D Scientist (AI)", "affiliation": {"@type": "Organization", "name": "University of Bristol", "url": "https://www.bristol.ac.uk/"}, "sameAs": ["https://github.com/zhouyi-xiaoxiao", "https://www.linkedin.com/in/zhouyixiaoxiao/", "https://x.com/xiaoxiaozhouyi", "https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/", "https://zhouyixiaoxiao.com/"]}}</script>
+</style>
 </head>
-
 <body>
-    <p>如果你的浏览器支持自动跳转，你会被重定向到新网址 <a href="https://jiyouhai.github.io/tju-math-guide/1foreword/">https://jiyouhai.github.io/tjumathguide/foreword/</a></p>
-    <div id="header">
-        <button id="toggleButton" onclick="toggleMenu()">☰</button>
-        <button id="themeSwitch" onclick="toggleMode()">🌛</button>
-        <button id="searchButton" onclick="toggleSearch()">🔍</button>
+<header class="site-header">
+  <div class="wrap header-grid">
+    <div><div class="eyebrow">Zhouyi Xiaoxiao · Personal Archive</div><h1>天津大学数学系<br>本科学习资料与笔记归档</h1><p class="subtitle">Undergraduate Mathematics Archive · Tianjin University (2021–2025)</p></div>
+    <div class="status chip">ARCHIVED · 2021–2025<br>UNDERGRADUATE ARCHIVE<br>KEPT AS REFERENCE</div>
+  </div>
+</header>
+<main>
+  <section class="hero wrap" aria-labelledby="about-heading">
+    <div class="hero-grid">
+      <div><h2 id="about-heading">一份可以检索的学习底稿</h2><p>这里收录天津大学数学系本科阶段的教材、课程笔记、习题答案、试卷与相关计算机资料。它延续了旧版“专业课程指导”的脉络，按数学分析、高等代数、方程、概率统计、分析学、代数数论与计算等主题重新编目。</p><p>资料来自个人笔记、课程学习材料与历年考试及习题集，供非商业学习参考。文件权利仍归原作者或其他权利人所有。若你是权利人并希望移除内容，请通过仓库 issue 联系，我会及时处理。</p><p class="note"><strong>阅读提示</strong>　PDF 可直接在本地 PDF.js 阅读器中打开，也可下载原始文件。部分文件来自课程流传版本，页数读取失败时会明确标注，不会猜测。</p></div>
+      <div class="stats" aria-label="档案统计"><div class="stat"><span class="stat-value mono">100</span><span class="stat-label">件已归档文件</span></div><div class="stat"><span class="stat-value mono">92</span><span class="stat-label">PDF 资料</span></div><div class="stat"><span class="stat-value mono">10</span><span class="stat-label">双语主题</span></div></div>
     </div>
-    <input type="text" id="searchInput" style="display:none;">
-    <!-- ...你的其他HTML代码... -->
-<div id="menu">
-    <!-- 去掉"专业课课程指导"，把其下的目录内容直接放在这里 -->
-    <div id="myDIV">
-         <ul>
-       <li><a href="#intro">前言</a>
-    <ul>
-        <li><a href="#college-beginning">初入大学</a></li>
-        <li><a href="#future-prospects">毕业前途</a>
-            <ul>
-                <li><a href="#higher-ed">升学</a>
-                    <ul>
-                        <li><a href="#master-recommendation">保研</a></li>
-                        <li><a href="#postgraduate-entrance">考研</a></li>
-                        <li><a href="#abroad">出国</a></li>
-                    </ul>
-                </li>
-                <li><a href="#employment">就业</a></li>
-            </ul>
-        </li>
-    </ul>
-</li>
-<li><a href="#course-guide">专业课程指导</a></li>
-
-            <ul>
-                <li><a href="#first-year-fall">大一上</a>
-                    <ul>
-                        <li><a href="#math-analysis-a">数学分析A</a></li>
-                        <li><a href="#advanced-algebra-a">高等代数A</a></li>
-                        <li><a href="#math-analysis-a-advanced-algebra-a">数学分析A/高等代数A专题（Latex）</a></li>
-                    </ul>
-                </li>
-                <li><a href="#first-year-spring">大一下</a>
-                    <ul>
-                        <li><a href="#math-analysis-b">数学分析B</a></li>
-                        <li><a href="#advanced-algebra-b">高等代数B</a></li>
-                        <li><a href="#math-analysis-b-advanced-algebra-b">数学分析B/高等代数B专题</a></li>
-                        <li><a href="#computer-language">计算机语言（C++）</a></li>
-                    </ul>
-                </li>
-                <li><a href="#second-year-fall">大二上</a>
-                    <ul>
-                        <li><a href="#probability-theory">概率论</a></li>
-                        <li><a href="#ode">常微分方程（ODE）</a></li>
-                        <li><a href="#math-analysis-c">数学分析C</a></li>
-                        <li><a href="#abstract-algebra">抽象代数</a></li>
-                    </ul>
-                </li>
-                <li><a href="#second-year-spring">大二下</a>
-                    <ul>
-                        <li><a href="#real-function">实变函数</a></li>
-                        <li><a href="#complex-function">复变函数</a></li>
-                        <li><a href="#topology">拓扑学</a></li>
-                        <li><a href="#math-statistics">数理统计</a></li>
-                        <li><a href="#math-model">数学模型</a></li>
-                        <li><a href="#database">数据库</a></li>
-                        <li><a href="#number-theory">数论</a></li>
-                    </ul>
-                </li>
-                <li><a href="#financial-math">金融数学</a></li>
-                <li><a href="#third-year-fall">大三上</a>
-                    <ul>
-                        <li><a href="#measure-theory">测度论</a></li>
-                        <li><a href="#multivariate-statistical-analysis">多元统计分析</a></li>
-                        <li><a href="#professional-english">专业英语</a></li>
-                    </ul>
-                </li>
-                <li><a href="#third-year-spring">大三下</a>
-                    <ul>
-                        <li><a href="#insurance-actuarial">保险精算</a></li>
-                        <li><a href="#financial-stochastic-analysis">金融随机分析</a></li>
-                    </ul>
-                </li>
-                <li><a href="#qiu-shi-math">求是数学班</a></li>
-                <li><a href="#third-year-fall">大三上</a>
-                    <ul>
-                        <li><a href="#partial-differential-equations">偏微分方程</a></li>
-                        <li><a href="#functional-analysis">泛函分析</a></li>
-                        <li><a href="#combinatorial-mathematics">组合数学</a></li>
-                        <li><a href="#differential-geometry">微分几何</a></li>
-                    </ul>
-                </li>
-                <li><a href="#third-year-spring">大三下</a>
-                    <ul>
-                        <li><a href="#numerical-analysis">数值分析</a></li>
-                        <li><a href="#optimization">最优化</a></li>
-                    </ul>
-                </li>
-                <li><a href="#postgraduate-recommendation-experience">升学保研经验</a></li>
-            </ul>
-        </div>
+  </section>
+  <section class="archive wrap" aria-labelledby="catalogue-heading">
+    <div class="section-head"><h2 id="catalogue-heading">文件目录</h2><span id="result-count" class="count" aria-live="polite">100 / 100 项</span></div>
+    <div class="controls">
+      <label class="search-label" for="search">检索文件名、课程或教材</label>
+      <input id="search" type="search" placeholder="搜索课程、教材、试卷或文件名…" autocomplete="off">
+      <div class="control-row">
+        <div class="filter-block"><span class="filter-label">SUBJECT / 主题</span><div class="tabs" role="tablist" aria-label="按主题筛选"><button class="tab" role="tab" type="button" data-subject="all" aria-selected="true">全部主题</button><button class="tab" role="tab" type="button" data-subject="analysis" aria-selected="false">数学分析 <span class="category-en">· Mathematical Analysis</span></button><button class="tab" role="tab" type="button" data-subject="algebra" aria-selected="false">高等代数与线性代数 <span class="category-en">· Algebra</span></button><button class="tab" role="tab" type="button" data-subject="diffeq" aria-selected="false">常微分与偏微分方程 <span class="category-en">· Differential Equations</span></button><button class="tab" role="tab" type="button" data-subject="probability" aria-selected="false">概率论与数理统计 <span class="category-en">· Probability &amp; Statistics</span></button><button class="tab" role="tab" type="button" data-subject="complex-real" aria-selected="false">复变与实变函数 <span class="category-en">· Complex &amp; Real Analysis</span></button><button class="tab" role="tab" type="button" data-subject="abstract" aria-selected="false">抽象代数与数论 <span class="category-en">· Abstract Algebra &amp; Number Theory</span></button><button class="tab" role="tab" type="button" data-subject="topology-geometry" aria-selected="false">拓扑与几何 <span class="category-en">· Topology &amp; Geometry</span></button><button class="tab" role="tab" type="button" data-subject="functional-numerical" aria-selected="false">泛函分析与计算方法 <span class="category-en">· Functional &amp; Numerical Analysis</span></button><button class="tab" role="tab" type="button" data-subject="computing" aria-selected="false">C++ 与计算机 <span class="category-en">· C++ &amp; Computing</span></button><button class="tab" role="tab" type="button" data-subject="misc" aria-selected="false">LaTeX 模板与综合资料 <span class="category-en">· Templates &amp; Misc</span></button></div></div>
+        <div class="filter-block type-tabs"><span class="filter-label">FILE TYPE / 文件类型</span><div class="tabs" role="tablist" aria-label="按文件类型筛选"><button class="tab" role="tab" type="button" data-kind="all" aria-selected="true">全部</button><button class="tab" role="tab" type="button" data-kind="pdf" aria-selected="false">PDF</button><button class="tab" role="tab" type="button" data-kind="other" aria-selected="false">压缩包与图片</button></div></div>
+      </div>
     </div>
-
-  
+    <div class="catalogue-shell">
+      <table class="catalogue"><thead><tr><th scope="col">文件</th><th scope="col">主题</th><th scope="col">页数 / 大小</th><th scope="col">操作</th></tr></thead><tbody id="catalogue-body"></tbody></table>
+      <div id="empty-state" class="empty" hidden>没有符合当前检索条件的文件。请尝试清空搜索或切换主题。</div>
+    </div>
+    <details class="history"><summary>历史上索引过但未随仓库归档的 6 份文件</summary><p>这些名称曾出现在旧版课程指导中，当前仓库没有对应实体文件，因此页面不提供虚假链接。</p><ul><li><code>数学分析B部分答案_compressed.pdf</code></li><li><code>汪更生常微分方程作业.pdf</code></li><li><code>实变函数周民强所有答案.pdf</code></li><li><code>求是班复变函数十二次作业.pdf</code></li><li><code>拓扑学作业及答案.jpg</code></li><li><code>数据结构题.zip</code></li></ul></details>
+  </section>
+</main>
+<footer class="colophon"><div class="wrap colophon-grid"><p>档案由 Zhouyi Xiaoxiao 整理。内容依据 CC BY 4.0 发布，混合个人笔记、课程学习材料与历史考试 / 习题资料，仅供非商业学习参考。权利人可通过仓库 issue 提出移除请求。</p><nav aria-label="外部链接"><a href="https://zhouyixiaoxiao.com/">作者主页</a><a href="https://tutorials.zhouyixiaoxiao.com/">双语数学教程</a><a href="https://github.com/zhouyi-xiaoxiao/my-math-notes">GitHub 仓库</a></nav></div></footer>
 <script>
-    // 用 lunr.js 为你的网站添加全文搜索功能
-    var index = lunr(function () {
-        this.ref('id')
-        this.field('text')
-
-        // 在这里添加你的文本和对应的id，例如：
-        this.add({
-            "id": 1,
-            "text": "这是第一段文本。",
-        })
-        // 重复上述过程，为你网站上的每段内容添加索引
-    })
-
-    // 这个函数应当在用户输入关键词并点击搜索按钮后调用
-    function search(keyword) {
-        var results = index.search(keyword)
-
-        // 处理并显示结果
-        // 注意，这里需要你根据你的具体需求自行实现
-        console.log(results)
-    }
-
-    // 切换夜间/白天模式
-    function toggleMode() {
-        var body = document.body;
-        if (body.classList.contains('dark-mode')) {
-            body.classList.remove('dark-mode');
-            body.classList.add('light-mode');
-        } else {
-            body.classList.remove('light-mode');
-            body.classList.add('dark-mode');
-        }
-    }
-
-    // 切换菜单
- function toggleMenu() {
-        var menu = document.getElementById('menu');
-        var content = document.getElementById('content');
-        menu.classList.toggle('open');
-        content.classList.toggle('full-screen');
-    }
-
-    // 隐藏或显示头部
-    var lastScrollTop = 0;
-    window.addEventListener("scroll", function() {
-        var header = document.getElementById('header');
-        var st = window.pageYOffset || document.documentElement.scrollTop;
-        if (st > lastScrollTop){
-            header.style.top = "-50px";  
-        } else {
-            header.style.top = "0";
-        }
-        lastScrollTop = st <= 0 ? 0 : st;
-    }, false);
-
-    // 切换搜索输入框显示
- function toggleSearch() {
-        var input = document.getElementById('searchInput');
-        if (input.style.display === 'none') {
-            input.style.display = 'block';
-            input.focus();
-        } else {
-            input.style.display = 'none';
-        }
-    }
-
-
-    // 处理搜索输入
-    document.getElementById('searchInput').addEventListener('input', function() {
-        search(this.value);
-    });
-
-    // 在页面加载时，对每个含有子列表的列表项进行处理
-    window.onload = function() {
-        var coll = document.getElementsByTagName('li');
-        for (var i = 0; i < coll.length; i++) {
-            var sublist = coll[i].getElementsByTagName('ul')[0];
-            if(sublist) {
-                sublist.style.display = 'none';
-                coll[i].addEventListener("click", function(e) {
-                    e.stopPropagation();
-                    var sublist = this.getElementsByTagName('ul')[0];
-                    if (sublist.style.display === "block") {
-                        sublist.style.display = "none";
-                        this.classList.remove('opened');
-                    } else {
-                        sublist.style.display = "block";
-                        this.classList.add('opened');
-                    }
-                });
-            }2
-        }
-    }
+const catalogue = [{"name":"1_2019c++期末考试题.pdf","url":"PDFs/1_2019c%2B%2B%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98.pdf","viewer":"web/viewer.html?file=../PDFs/1_2019c%2B%2B%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98.pdf","size":"213.09 KB","bytes":218205,"extension":"PDF","kind":"pdf","category":"computing","categoryZh":"C++ 与计算机","categoryEn":"C++ & Computing","pages":7},{"name":"2020级抽代期末考试题及答案.pdf","url":"PDFs/2020%E7%BA%A7%E6%8A%BD%E4%BB%A3%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/2020%E7%BA%A7%E6%8A%BD%E4%BB%A3%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88.pdf","size":"2.98 MB","bytes":3125860,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":4},{"name":"2022-2023数学分析A期末试卷.pdf","url":"PDFs/2022-2023%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90A%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7.pdf","viewer":"web/viewer.html?file=../PDFs/2022-2023%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90A%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7.pdf","size":"47.04 KB","bytes":48169,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":2},{"name":"2022-2023数学分析B期末试卷.pdf","url":"PDFs/2022-2023%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90B%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7.pdf","viewer":"web/viewer.html?file=../PDFs/2022-2023%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90B%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7.pdf","size":"54.99 KB","bytes":56308,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":2},{"name":"2022抽象代数期中参考答案.pdf","url":"PDFs/2022%E6%8A%BD%E8%B1%A1%E4%BB%A3%E6%95%B0%E6%9C%9F%E4%B8%AD%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/2022%E6%8A%BD%E8%B1%A1%E4%BB%A3%E6%95%B0%E6%9C%9F%E4%B8%AD%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.pdf","size":"5.01 MB","bytes":5251222,"extension":"PDF","kind":"pdf","category":"abstract","categoryZh":"抽象代数与数论","categoryEn":"Abstract Algebra & Number Theory","pages":4},{"name":"C++老教材1.pdf","url":"PDFs/C%2B%2B%E8%80%81%E6%95%99%E6%9D%901.pdf","viewer":"web/viewer.html?file=../PDFs/C%2B%2B%E8%80%81%E6%95%99%E6%9D%901.pdf","size":"70.73 MB","bytes":74166019,"extension":"PDF","kind":"pdf","category":"computing","categoryZh":"C++ 与计算机","categoryEn":"C++ & Computing","pages":225},{"name":"C++老教材1_compressed.pdf","url":"PDFs/C%2B%2B%E8%80%81%E6%95%99%E6%9D%901_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/C%2B%2B%E8%80%81%E6%95%99%E6%9D%901_compressed.pdf","size":"15.76 MB","bytes":16526251,"extension":"PDF","kind":"pdf","category":"computing","categoryZh":"C++ 与计算机","categoryEn":"C++ & Computing","pages":225},{"name":"C++老教材2.pdf","url":"PDFs/C%2B%2B%E8%80%81%E6%95%99%E6%9D%902.pdf","viewer":"web/viewer.html?file=../PDFs/C%2B%2B%E8%80%81%E6%95%99%E6%9D%902.pdf","size":"57.06 MB","bytes":59828193,"extension":"PDF","kind":"pdf","category":"computing","categoryZh":"C++ 与计算机","categoryEn":"C++ & Computing","pages":261},{"name":"C++老教材2_compressed.pdf","url":"PDFs/C%2B%2B%E8%80%81%E6%95%99%E6%9D%902_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/C%2B%2B%E8%80%81%E6%95%99%E6%9D%902_compressed.pdf","size":"15.42 MB","bytes":16168406,"extension":"PDF","kind":"pdf","category":"computing","categoryZh":"C++ 与计算机","categoryEn":"C++ & Computing","pages":261},{"name":"LADR.pdf","url":"PDFs/LADR.pdf","viewer":"web/viewer.html?file=../PDFs/LADR.pdf","size":"3.26 MB","bytes":3419515,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":1056},{"name":"Latex使用说明.pdf","url":"PDFs/Latex%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.pdf","viewer":"web/viewer.html?file=../PDFs/Latex%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.pdf","size":"1.40 MB","bytes":1473039,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":null},{"name":"README.md","url":"PDFs/README.md","viewer":null,"size":"0.01 KB","bytes":1,"extension":"MD","kind":"document","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":null},{"name":"USTC基础数学修课指南.pdf","url":"PDFs/USTC%E5%9F%BA%E7%A1%80%E6%95%B0%E5%AD%A6%E4%BF%AE%E8%AF%BE%E6%8C%87%E5%8D%97.pdf","viewer":"web/viewer.html?file=../PDFs/USTC%E5%9F%BA%E7%A1%80%E6%95%B0%E5%AD%A6%E4%BF%AE%E8%AF%BE%E6%8C%87%E5%8D%97.pdf","size":"8.86 MB","bytes":9292055,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":null},{"name":"上机作业.zip","url":"PDFs/%E4%B8%8A%E6%9C%BA%E4%BD%9C%E4%B8%9A.zip","viewer":null,"size":"11.66 MB","bytes":12225614,"extension":"ZIP","kind":"archive","category":"computing","categoryZh":"C++ 与计算机","categoryEn":"C++ & Computing","pages":null},{"name":"上海交通大学生存手册.pdf","url":"PDFs/%E4%B8%8A%E6%B5%B7%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%AD%98%E6%89%8B%E5%86%8C.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%B8%8A%E6%B5%B7%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%AD%98%E6%89%8B%E5%86%8C.pdf","size":"773.30 KB","bytes":791856,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":62},{"name":"两个欧拉等式有限形式的证明.pdf","url":"PDFs/%E4%B8%A4%E4%B8%AA%E6%AC%A7%E6%8B%89%E7%AD%89%E5%BC%8F%E6%9C%89%E9%99%90%E5%BD%A2%E5%BC%8F%E7%9A%84%E8%AF%81%E6%98%8E.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%B8%A4%E4%B8%AA%E6%AC%A7%E6%8B%89%E7%AD%89%E5%BC%8F%E6%9C%89%E9%99%90%E5%BD%A2%E5%BC%8F%E7%9A%84%E8%AF%81%E6%98%8E.pdf","size":"248.22 KB","bytes":254177,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":2},{"name":"了不起的Markdown.pdf","url":"PDFs/%E4%BA%86%E4%B8%8D%E8%B5%B7%E7%9A%84Markdown.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%BA%86%E4%B8%8D%E8%B5%B7%E7%9A%84Markdown.pdf","size":"15.48 MB","bytes":16229271,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":null},{"name":"伍胜健-数学分析-第一册_compressed.pdf","url":"PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5-%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90-%E7%AC%AC%E4%B8%80%E5%86%8C_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5-%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90-%E7%AC%AC%E4%B8%80%E5%86%8C_compressed.pdf","size":"15.65 MB","bytes":16406128,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":319},{"name":"伍胜健-数学分析-第三册.pdf","url":"PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5-%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90-%E7%AC%AC%E4%B8%89%E5%86%8C.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5-%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90-%E7%AC%AC%E4%B8%89%E5%86%8C.pdf","size":"17.82 MB","bytes":18689423,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":332},{"name":"伍胜健-数学分析-第二册.pdf","url":"PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5-%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90-%E7%AC%AC%E4%BA%8C%E5%86%8C.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5-%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90-%E7%AC%AC%E4%BA%8C%E5%86%8C.pdf","size":"22.50 MB","bytes":23591471,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":313},{"name":"伍胜健-数学分析-第二册_compressed.pdf","url":"PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5-%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90-%E7%AC%AC%E4%BA%8C%E5%86%8C_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5-%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90-%E7%AC%AC%E4%BA%8C%E5%86%8C_compressed.pdf","size":"14.10 MB","bytes":14783524,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":313},{"name":"伍胜健2答案.pdf","url":"PDFs/%E4%BC%8D%E8%83%9C%E5%81%A52%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%BC%8D%E8%83%9C%E5%81%A52%E7%AD%94%E6%A1%88.pdf","size":"26.97 MB","bytes":28278268,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":44},{"name":"伍胜健2答案_compressed.pdf","url":"PDFs/%E4%BC%8D%E8%83%9C%E5%81%A52%E7%AD%94%E6%A1%88_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%BC%8D%E8%83%9C%E5%81%A52%E7%AD%94%E6%A1%88_compressed.pdf","size":"15.55 MB","bytes":16309455,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":44},{"name":"伍胜健3答案_compressed.pdf","url":"PDFs/%E4%BC%8D%E8%83%9C%E5%81%A53%E7%AD%94%E6%A1%88_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%BC%8D%E8%83%9C%E5%81%A53%E7%AD%94%E6%A1%88_compressed.pdf","size":"18.28 MB","bytes":19170677,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":126},{"name":"伍胜健数学分析A答案.pdf","url":"PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90A%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E4%BC%8D%E8%83%9C%E5%81%A5%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90A%E7%AD%94%E6%A1%88.pdf","size":"12.74 MB","bytes":13358098,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":133},{"name":"周泽华数学分析老教材1.pdf","url":"PDFs/%E5%91%A8%E6%B3%BD%E5%8D%8E%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E8%80%81%E6%95%99%E6%9D%901.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%91%A8%E6%B3%BD%E5%8D%8E%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E8%80%81%E6%95%99%E6%9D%901.pdf","size":"1.30 MB","bytes":1362714,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":230},{"name":"周泽华数学分析老教材2.pdf","url":"PDFs/%E5%91%A8%E6%B3%BD%E5%8D%8E%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E8%80%81%E6%95%99%E6%9D%902.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%91%A8%E6%B3%BD%E5%8D%8E%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90%E8%80%81%E6%95%99%E6%9D%902.pdf","size":"2.59 MB","bytes":2719263,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":178},{"name":"基础代数1.pdf","url":"PDFs/%E5%9F%BA%E7%A1%80%E4%BB%A3%E6%95%B01.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%9F%BA%E7%A1%80%E4%BB%A3%E6%95%B01.pdf","size":"49.61 MB","bytes":52023350,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":207},{"name":"基础代数1_compressed.pdf","url":"PDFs/%E5%9F%BA%E7%A1%80%E4%BB%A3%E6%95%B01_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%9F%BA%E7%A1%80%E4%BB%A3%E6%95%B01_compressed.pdf","size":"15.89 MB","bytes":16666161,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":207},{"name":"基础代数2.pdf","url":"PDFs/%E5%9F%BA%E7%A1%80%E4%BB%A3%E6%95%B02.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%9F%BA%E7%A1%80%E4%BB%A3%E6%95%B02.pdf","size":"87.98 MB","bytes":92257219,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":334},{"name":"基础代数2_compressed.pdf","url":"PDFs/%E5%9F%BA%E7%A1%80%E4%BB%A3%E6%95%B02_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%9F%BA%E7%A1%80%E4%BB%A3%E6%95%B02_compressed.pdf","size":"18.79 MB","bytes":19698853,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":334},{"name":"复分析教材.pdf","url":"PDFs/%E5%A4%8D%E5%88%86%E6%9E%90%E6%95%99%E6%9D%90.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%A4%8D%E5%88%86%E6%9E%90%E6%95%99%E6%9D%90.pdf","size":"15.46 MB","bytes":16206983,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":270},{"name":"复分析教材英文版.pdf","url":"PDFs/%E5%A4%8D%E5%88%86%E6%9E%90%E6%95%99%E6%9D%90%E8%8B%B1%E6%96%87%E7%89%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%A4%8D%E5%88%86%E6%9E%90%E6%95%99%E6%9D%90%E8%8B%B1%E6%96%87%E7%89%88.pdf","size":"6.32 MB","bytes":6624662,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":349},{"name":"天大tex模板.zip","url":"PDFs/%E5%A4%A9%E5%A4%A7tex%E6%A8%A1%E6%9D%BF.zip","viewer":null,"size":"983.85 KB","bytes":1007464,"extension":"ZIP","kind":"archive","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":null},{"name":"天大云盘操作手册.pdf","url":"PDFs/%E5%A4%A9%E5%A4%A7%E4%BA%91%E7%9B%98%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%A4%A9%E5%A4%A7%E4%BA%91%E7%9B%98%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.pdf","size":"8.83 MB","bytes":9255246,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":126},{"name":"孙笑涛抽象代数.pdf","url":"PDFs/%E5%AD%99%E7%AC%91%E6%B6%9B%E6%8A%BD%E8%B1%A1%E4%BB%A3%E6%95%B0.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%AD%99%E7%AC%91%E6%B6%9B%E6%8A%BD%E8%B1%A1%E4%BB%A3%E6%95%B0.pdf","size":"14.83 MB","bytes":15552045,"extension":"PDF","kind":"pdf","category":"abstract","categoryZh":"抽象代数与数论","categoryEn":"Abstract Algebra & Number Theory","pages":47},{"name":"孙笑涛高等代数.pdf","url":"PDFs/%E5%AD%99%E7%AC%91%E6%B6%9B%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%AD%99%E7%AC%91%E6%B6%9B%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0.pdf","size":"16.24 MB","bytes":17033515,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":315},{"name":"实变函数求是班习题课.pdf","url":"PDFs/%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0%E6%B1%82%E6%98%AF%E7%8F%AD%E4%B9%A0%E9%A2%98%E8%AF%BE.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0%E6%B1%82%E6%98%AF%E7%8F%AD%E4%B9%A0%E9%A2%98%E8%AF%BE.pdf","size":"10.62 MB","bytes":11134812,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":20},{"name":"实变函数讲义1.pdf","url":"PDFs/%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%B2%E4%B9%891.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%B2%E4%B9%891.pdf","size":"21.81 MB","bytes":22872161,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":66},{"name":"实变函数讲义2.pdf","url":"PDFs/%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%B2%E4%B9%892.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%B2%E4%B9%892.pdf","size":"19.78 MB","bytes":20745765,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":57},{"name":"实变函数论周民强.pdf","url":"PDFs/%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%BA%E5%91%A8%E6%B0%91%E5%BC%BA.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%BA%E5%91%A8%E6%B0%91%E5%BC%BA.pdf","size":"41.61 MB","bytes":43634368,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":351},{"name":"实变周民强所有答案.pdf","url":"PDFs/%E5%AE%9E%E5%8F%98%E5%91%A8%E6%B0%91%E5%BC%BA%E6%89%80%E6%9C%89%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%AE%9E%E5%8F%98%E5%91%A8%E6%B0%91%E5%BC%BA%E6%89%80%E6%9C%89%E7%AD%94%E6%A1%88.pdf","size":"12.59 MB","bytes":13199585,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":180},{"name":"川大常微分方程教材1.pdf","url":"PDFs/%E5%B7%9D%E5%A4%A7%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%99%E6%9D%901.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B7%9D%E5%A4%A7%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%99%E6%9D%901.pdf","size":"15.89 MB","bytes":16664072,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":123},{"name":"川大常微分方程教材2.pdf","url":"PDFs/%E5%B7%9D%E5%A4%A7%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%99%E6%9D%902.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B7%9D%E5%A4%A7%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%99%E6%9D%902.pdf","size":"16.36 MB","bytes":17155038,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":115},{"name":"常微分方程习题2.pdf","url":"PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B9%A0%E9%A2%982.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B9%A0%E9%A2%982.pdf","size":"12.89 MB","bytes":13517319,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":42},{"name":"常微分方程作业答案1.pdf","url":"PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%881.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%881.pdf","size":"12.40 MB","bytes":13001057,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":60},{"name":"常微分方程作业答案2.pdf","url":"PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%882.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%882.pdf","size":"7.69 MB","bytes":8068754,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":67},{"name":"常微分方程学习指导张伟年.pdf","url":"PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E5%AD%A6%E4%B9%A0%E6%8C%87%E5%AF%BC%E5%BC%A0%E4%BC%9F%E5%B9%B4.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E5%AD%A6%E4%B9%A0%E6%8C%87%E5%AF%BC%E5%BC%A0%E4%BC%9F%E5%B9%B4.pdf","size":"18.34 MB","bytes":19234490,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":230},{"name":"常微分方程教程 (丁同仁 李承治) (z-lib.org).pdf","url":"PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%99%E7%A8%8B%20%28%E4%B8%81%E5%90%8C%E4%BB%81%20%E6%9D%8E%E6%89%BF%E6%B2%BB%29%20%28z-lib.org%29.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%99%E7%A8%8B%20%28%E4%B8%81%E5%90%8C%E4%BB%81%20%E6%9D%8E%E6%89%BF%E6%B2%BB%29%20%28z-lib.org%29.pdf","size":"13.49 MB","bytes":14148864,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":780},{"name":"常微分方程教程丁同仁第二版答案.pdf","url":"PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%99%E7%A8%8B%E4%B8%81%E5%90%8C%E4%BB%81%E7%AC%AC%E4%BA%8C%E7%89%88%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E6%95%99%E7%A8%8B%E4%B8%81%E5%90%8C%E4%BB%81%E7%AC%AC%E4%BA%8C%E7%89%88%E7%AD%94%E6%A1%88.pdf","size":"1.03 MB","bytes":1079088,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":75},{"name":"常微分方程知识点总结.pdf","url":"PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E7%9F%A5%E8%AF%86%E7%82%B9%E6%80%BB%E7%BB%93.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E7%9F%A5%E8%AF%86%E7%82%B9%E6%80%BB%E7%BB%93.pdf","size":"9.43 MB","bytes":9890589,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":37},{"name":"常微分方程讲义汪更生_副本.pdf","url":"PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E8%AE%B2%E4%B9%89%E6%B1%AA%E6%9B%B4%E7%94%9F_%E5%89%AF%E6%9C%AC.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E8%AE%B2%E4%B9%89%E6%B1%AA%E6%9B%B4%E7%94%9F_%E5%89%AF%E6%9C%AC.pdf","size":"3.63 MB","bytes":3807972,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":267},{"name":"应用多元统计分析1.pdf","url":"PDFs/%E5%BA%94%E7%94%A8%E5%A4%9A%E5%85%83%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%901.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%BA%94%E7%94%A8%E5%A4%9A%E5%85%83%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%901.pdf","size":"17.59 MB","bytes":18441906,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":230},{"name":"应用多元统计分析2.pdf","url":"PDFs/%E5%BA%94%E7%94%A8%E5%A4%9A%E5%85%83%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%902.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%BA%94%E7%94%A8%E5%A4%9A%E5%85%83%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%902.pdf","size":"15.47 MB","bytes":16219918,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":198},{"name":"应用数理统计.pdf","url":"PDFs/%E5%BA%94%E7%94%A8%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%BA%94%E7%94%A8%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1.pdf","size":"64.97 MB","bytes":68127513,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":332},{"name":"应用数理统计_compressed.pdf","url":"PDFs/%E5%BA%94%E7%94%A8%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E5%BA%94%E7%94%A8%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1_compressed.pdf","size":"18.15 MB","bytes":19029060,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":332},{"name":"抽象代数21年试卷.JPG","url":"PDFs/%E6%8A%BD%E8%B1%A1%E4%BB%A3%E6%95%B021%E5%B9%B4%E8%AF%95%E5%8D%B7.JPG","viewer":null,"size":"360.09 KB","bytes":368732,"extension":"IMG","kind":"image","category":"abstract","categoryZh":"抽象代数与数论","categoryEn":"Abstract Algebra & Number Theory","pages":null},{"name":"抽象代数作业答案.pdf","url":"PDFs/%E6%8A%BD%E8%B1%A1%E4%BB%A3%E6%95%B0%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%8A%BD%E8%B1%A1%E4%BB%A3%E6%95%B0%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%88.pdf","size":"9.36 MB","bytes":9819578,"extension":"PDF","kind":"pdf","category":"abstract","categoryZh":"抽象代数与数论","categoryEn":"Abstract Algebra & Number Theory","pages":37},{"name":"拓扑学作业及答案.pdf","url":"PDFs/%E6%8B%93%E6%89%91%E5%AD%A6%E4%BD%9C%E4%B8%9A%E5%8F%8A%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%8B%93%E6%89%91%E5%AD%A6%E4%BD%9C%E4%B8%9A%E5%8F%8A%E7%AD%94%E6%A1%88.pdf","size":"9.40 MB","bytes":9857406,"extension":"PDF","kind":"pdf","category":"topology-geometry","categoryZh":"拓扑与几何","categoryEn":"Topology & Geometry","pages":28},{"name":"数分C期中.JPG","url":"PDFs/%E6%95%B0%E5%88%86C%E6%9C%9F%E4%B8%AD.JPG","viewer":null,"size":"490.46 KB","bytes":502236,"extension":"IMG","kind":"image","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":null},{"name":"数学分析B部分答案.pdf","url":"PDFs/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90B%E9%83%A8%E5%88%86%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90B%E9%83%A8%E5%88%86%E7%AD%94%E6%A1%88.pdf","size":"23.07 MB","bytes":24186571,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":142},{"name":"数学分析B部分答案.pdf_compressed.pdf","url":"PDFs/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90B%E9%83%A8%E5%88%86%E7%AD%94%E6%A1%88.pdf_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90B%E9%83%A8%E5%88%86%E7%AD%94%E6%A1%88.pdf_compressed.pdf","size":"13.86 MB","bytes":14535967,"extension":"PDF","kind":"pdf","category":"analysis","categoryZh":"数学分析","categoryEn":"Mathematical Analysis","pages":142},{"name":"数据结构上机.zip","url":"PDFs/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8A%E6%9C%BA.zip","viewer":null,"size":"1.76 MB","bytes":1850277,"extension":"ZIP","kind":"archive","category":"computing","categoryZh":"C++ 与计算机","categoryEn":"C++ & Computing","pages":null},{"name":"数据结构上机题.zip","url":"PDFs/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8A%E6%9C%BA%E9%A2%98.zip","viewer":null,"size":"4.24 KB","bytes":4346,"extension":"ZIP","kind":"archive","category":"computing","categoryZh":"C++ 与计算机","categoryEn":"C++ & Computing","pages":null},{"name":"数理统计PPT.pdf","url":"PDFs/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1PPT.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1PPT.pdf","size":"10.96 MB","bytes":11493251,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":332},{"name":"数理统计全部作业答案(1).pdf","url":"PDFs/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%85%A8%E9%83%A8%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%88%281%29.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%85%A8%E9%83%A8%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%88%281%29.pdf","size":"7.84 MB","bytes":8218916,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":38},{"name":"数论作业答案.pdf","url":"PDFs/%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%95%B0%E8%AE%BA%E4%BD%9C%E4%B8%9A%E7%AD%94%E6%A1%88.pdf","size":"952.89 KB","bytes":975764,"extension":"PDF","kind":"pdf","category":"abstract","categoryZh":"抽象代数与数论","categoryEn":"Abstract Algebra & Number Theory","pages":3},{"name":"数论期中.pdf","url":"PDFs/%E6%95%B0%E8%AE%BA%E6%9C%9F%E4%B8%AD.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%95%B0%E8%AE%BA%E6%9C%9F%E4%B8%AD.pdf","size":"1.18 MB","bytes":1237559,"extension":"PDF","kind":"pdf","category":"abstract","categoryZh":"抽象代数与数论","categoryEn":"Abstract Algebra & Number Theory","pages":4},{"name":"数论选讲(1).pdf","url":"PDFs/%E6%95%B0%E8%AE%BA%E9%80%89%E8%AE%B2%281%29.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%95%B0%E8%AE%BA%E9%80%89%E8%AE%B2%281%29.pdf","size":"510.14 KB","bytes":522380,"extension":"PDF","kind":"pdf","category":"abstract","categoryZh":"抽象代数与数论","categoryEn":"Abstract Algebra & Number Theory","pages":235},{"name":"时间最优控制理论_副本.pdf","url":"PDFs/%E6%97%B6%E9%97%B4%E6%9C%80%E4%BC%98%E6%8E%A7%E5%88%B6%E7%90%86%E8%AE%BA_%E5%89%AF%E6%9C%AC.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%97%B6%E9%97%B4%E6%9C%80%E4%BC%98%E6%8E%A7%E5%88%B6%E7%90%86%E8%AE%BA_%E5%89%AF%E6%9C%AC.pdf","size":"2.10 MB","bytes":2199921,"extension":"PDF","kind":"pdf","category":"diffeq","categoryZh":"常微分与偏微分方程","categoryEn":"Differential Equations","pages":196},{"name":"曾红刚复变函数答案1.pdf","url":"PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E7%AD%94%E6%A1%881.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E7%AD%94%E6%A1%881.pdf","size":"15.74 MB","bytes":16502141,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":19},{"name":"曾红刚复变函数答案2.pdf","url":"PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E7%AD%94%E6%A1%882.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E7%AD%94%E6%A1%882.pdf","size":"20.83 MB","bytes":21841210,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":27},{"name":"曾红刚复变函数答案助教版_output.pdf","url":"PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E7%AD%94%E6%A1%88%E5%8A%A9%E6%95%99%E7%89%88_output.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E7%AD%94%E6%A1%88%E5%8A%A9%E6%95%99%E7%89%88_output.pdf","size":"14.77 MB","bytes":15486466,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":72},{"name":"曾红刚复变函数讲义.pdf","url":"PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%B2%E4%B9%89.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%B2%E4%B9%89.pdf","size":"17.13 MB","bytes":17965755,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":157},{"name":"曾红刚复变函数试卷.pdf","url":"PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E8%AF%95%E5%8D%B7.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%9B%BE%E7%BA%A2%E5%88%9A%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E8%AF%95%E5%8D%B7.pdf","size":"42.72 KB","bytes":43744,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":null},{"name":"概率论习题及答案_compressed.pdf","url":"PDFs/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B9%A0%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B9%A0%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88_compressed.pdf","size":"8.46 MB","bytes":8866183,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":51},{"name":"概率论基础 第三版 李贤平 _副本.pdf","url":"PDFs/%E6%A6%82%E7%8E%87%E8%AE%BA%E5%9F%BA%E7%A1%80%20%E7%AC%AC%E4%B8%89%E7%89%88%20%E6%9D%8E%E8%B4%A4%E5%B9%B3%20_%E5%89%AF%E6%9C%AC.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%A6%82%E7%8E%87%E8%AE%BA%E5%9F%BA%E7%A1%80%20%E7%AC%AC%E4%B8%89%E7%89%88%20%E6%9D%8E%E8%B4%A4%E5%B9%B3%20_%E5%89%AF%E6%9C%AC.pdf","size":"18.18 MB","bytes":19059050,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":1248},{"name":"概率论基础.pdf","url":"PDFs/%E6%A6%82%E7%8E%87%E8%AE%BA%E5%9F%BA%E7%A1%80.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%A6%82%E7%8E%87%E8%AE%BA%E5%9F%BA%E7%A1%80.pdf","size":"2.01 MB","bytes":2111640,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":144},{"name":"概率论期中试卷和答案.pdf","url":"PDFs/%E6%A6%82%E7%8E%87%E8%AE%BA%E6%9C%9F%E4%B8%AD%E8%AF%95%E5%8D%B7%E5%92%8C%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%A6%82%E7%8E%87%E8%AE%BA%E6%9C%9F%E4%B8%AD%E8%AF%95%E5%8D%B7%E5%92%8C%E7%AD%94%E6%A1%88.pdf","size":"731.21 KB","bytes":748758,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":5},{"name":"求是班复变函数作业及答案.pdf","url":"PDFs/%E6%B1%82%E6%98%AF%E7%8F%AD%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E4%BD%9C%E4%B8%9A%E5%8F%8A%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%B1%82%E6%98%AF%E7%8F%AD%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E4%BD%9C%E4%B8%9A%E5%8F%8A%E7%AD%94%E6%A1%88.pdf","size":"3.58 MB","bytes":3754773,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":70},{"name":"求是班复变函数十二次作业参考.jpg","url":"PDFs/%E6%B1%82%E6%98%AF%E7%8F%AD%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E5%8D%81%E4%BA%8C%E6%AC%A1%E4%BD%9C%E4%B8%9A%E5%8F%82%E8%80%83.jpg","viewer":null,"size":"1.06 MB","bytes":1113539,"extension":"IMG","kind":"image","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":null},{"name":"求是班复变函数十二次作业参考.pdf","url":"PDFs/%E6%B1%82%E6%98%AF%E7%8F%AD%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E5%8D%81%E4%BA%8C%E6%AC%A1%E4%BD%9C%E4%B8%9A%E5%8F%82%E8%80%83.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%B1%82%E6%98%AF%E7%8F%AD%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E5%8D%81%E4%BA%8C%E6%AC%A1%E4%BD%9C%E4%B8%9A%E5%8F%82%E8%80%83.pdf","size":"262.14 KB","bytes":268430,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":2},{"name":"求是班复变函数讲义.pdf","url":"PDFs/%E6%B1%82%E6%98%AF%E7%8F%AD%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%B2%E4%B9%89.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%B1%82%E6%98%AF%E7%8F%AD%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0%E8%AE%B2%E4%B9%89.pdf","size":"4.44 MB","bytes":4658072,"extension":"PDF","kind":"pdf","category":"complex-real","categoryZh":"复变与实变函数","categoryEn":"Complex & Real Analysis","pages":173},{"name":"泛函分析讲义.pdf","url":"PDFs/%E6%B3%9B%E5%87%BD%E5%88%86%E6%9E%90%E8%AE%B2%E4%B9%89.pdf","viewer":"web/viewer.html?file=../PDFs/%E6%B3%9B%E5%87%BD%E5%88%86%E6%9E%90%E8%AE%B2%E4%B9%89.pdf","size":"1.34 MB","bytes":1408779,"extension":"PDF","kind":"pdf","category":"functional-numerical","categoryZh":"泛函分析与计算方法","categoryEn":"Functional & Numerical Analysis","pages":199},{"name":"精算学基础.pdf","url":"PDFs/%E7%B2%BE%E7%AE%97%E5%AD%A6%E5%9F%BA%E7%A1%80.pdf","viewer":"web/viewer.html?file=../PDFs/%E7%B2%BE%E7%AE%97%E5%AD%A6%E5%9F%BA%E7%A1%80.pdf","size":"80.89 MB","bytes":84820136,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":187},{"name":"精算学基础_compressed.pdf","url":"PDFs/%E7%B2%BE%E7%AE%97%E5%AD%A6%E5%9F%BA%E7%A1%80_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E7%B2%BE%E7%AE%97%E5%AD%A6%E5%9F%BA%E7%A1%80_compressed.pdf","size":"13.96 MB","bytes":14638017,"extension":"PDF","kind":"pdf","category":"probability","categoryZh":"概率论与数理统计","categoryEn":"Probability & Statistics","pages":187},{"name":"线性代数应该这样学.pdf","url":"PDFs/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%BA%94%E8%AF%A5%E8%BF%99%E6%A0%B7%E5%AD%A6.pdf","viewer":"web/viewer.html?file=../PDFs/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%BA%94%E8%AF%A5%E8%BF%99%E6%A0%B7%E5%AD%A6.pdf","size":"45.61 MB","bytes":47826114,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":null},{"name":"线性代数应该这样学_compressed.pdf","url":"PDFs/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%BA%94%E8%AF%A5%E8%BF%99%E6%A0%B7%E5%AD%A6_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%BA%94%E8%AF%A5%E8%BF%99%E6%A0%B7%E5%AD%A6_compressed.pdf","size":"22.02 MB","bytes":23089305,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":271},{"name":"组合数学讲义.pdf","url":"PDFs/%E7%BB%84%E5%90%88%E6%95%B0%E5%AD%A6%E8%AE%B2%E4%B9%89.pdf","viewer":"web/viewer.html?file=../PDFs/%E7%BB%84%E5%90%88%E6%95%B0%E5%AD%A6%E8%AE%B2%E4%B9%89.pdf","size":"1.61 MB","bytes":1691977,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":null},{"name":"组合数学课后作业题答案.pdf","url":"PDFs/%E7%BB%84%E5%90%88%E6%95%B0%E5%AD%A6%E8%AF%BE%E5%90%8E%E4%BD%9C%E4%B8%9A%E9%A2%98%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E7%BB%84%E5%90%88%E6%95%B0%E5%AD%A6%E8%AF%BE%E5%90%8E%E4%BD%9C%E4%B8%9A%E9%A2%98%E7%AD%94%E6%A1%88.pdf","size":"640.68 KB","bytes":656052,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":22},{"name":"非数Cpp合集.pdf","url":"PDFs/%E9%9D%9E%E6%95%B0Cpp%E5%90%88%E9%9B%86.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%9D%9E%E6%95%B0Cpp%E5%90%88%E9%9B%86.pdf","size":"23.58 MB","bytes":24724570,"extension":"PDF","kind":"pdf","category":"computing","categoryZh":"C++ 与计算机","categoryEn":"C++ & Computing","pages":70},{"name":"高代A第四章.pdf","url":"PDFs/%E9%AB%98%E4%BB%A3A%E7%AC%AC%E5%9B%9B%E7%AB%A0.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%AB%98%E4%BB%A3A%E7%AC%AC%E5%9B%9B%E7%AB%A0.pdf","size":"14.84 MB","bytes":15556247,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":26},{"name":"高代A答案_缺第四章.pdf_compressed.pdf","url":"PDFs/%E9%AB%98%E4%BB%A3A%E7%AD%94%E6%A1%88_%E7%BC%BA%E7%AC%AC%E5%9B%9B%E7%AB%A0.pdf_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%AB%98%E4%BB%A3A%E7%AD%94%E6%A1%88_%E7%BC%BA%E7%AC%AC%E5%9B%9B%E7%AB%A0.pdf_compressed.pdf","size":"15.66 MB","bytes":16415914,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":83},{"name":"高斯多项式.pdf","url":"PDFs/%E9%AB%98%E6%96%AF%E5%A4%9A%E9%A1%B9%E5%BC%8F.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%AB%98%E6%96%AF%E5%A4%9A%E9%A1%B9%E5%BC%8F.pdf","size":"226.76 KB","bytes":232201,"extension":"PDF","kind":"pdf","category":"misc","categoryZh":"LaTeX 模板与综合资料","categoryEn":"Templates & Misc","pages":14},{"name":"高等代数A谢启鸿笔记.pdf","url":"PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0A%E8%B0%A2%E5%90%AF%E9%B8%BF%E7%AC%94%E8%AE%B0.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0A%E8%B0%A2%E5%90%AF%E9%B8%BF%E7%AC%94%E8%AE%B0.pdf","size":"23.44 MB","bytes":24581137,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":122},{"name":"高等代数A谢启鸿笔记_compressed.pdf","url":"PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0A%E8%B0%A2%E5%90%AF%E9%B8%BF%E7%AC%94%E8%AE%B0_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0A%E8%B0%A2%E5%90%AF%E9%B8%BF%E7%AC%94%E8%AE%B0_compressed.pdf","size":"11.57 MB","bytes":12136220,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":122},{"name":"高等代数B答案.pdf","url":"PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0B%E7%AD%94%E6%A1%88.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0B%E7%AD%94%E6%A1%88.pdf","size":"58.15 MB","bytes":60976159,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":62},{"name":"高等代数B答案.pdf_compressed.pdf","url":"PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0B%E7%AD%94%E6%A1%88.pdf_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0B%E7%AD%94%E6%A1%88.pdf_compressed.pdf","size":"15.80 MB","bytes":16572240,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":62},{"name":"高等代数B谢启鸿笔记.pdf","url":"PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0B%E8%B0%A2%E5%90%AF%E9%B8%BF%E7%AC%94%E8%AE%B0.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0B%E8%B0%A2%E5%90%AF%E9%B8%BF%E7%AC%94%E8%AE%B0.pdf","size":"24.80 MB","bytes":26007907,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":137},{"name":"高等代数B谢启鸿笔记_compressed.pdf","url":"PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0B%E8%B0%A2%E5%90%AF%E9%B8%BF%E7%AC%94%E8%AE%B0_compressed.pdf","viewer":"web/viewer.html?file=../PDFs/%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0B%E8%B0%A2%E5%90%AF%E9%B8%BF%E7%AC%94%E8%AE%B0_compressed.pdf","size":"11.33 MB","bytes":11878662,"extension":"PDF","kind":"pdf","category":"algebra","categoryZh":"高等代数与线性代数","categoryEn":"Algebra","pages":137}];
+const search = document.querySelector('#search');
+const rows = document.querySelector('#catalogue-body');
+const count = document.querySelector('#result-count');
+const empty = document.querySelector('#empty-state');
+let subject = 'all';
+let kind = 'all';
+function render() {
+  const query = search.value.trim().toLocaleLowerCase();
+  const matches = catalogue.filter(item => {
+    const text = `${item.name} ${item.categoryZh} ${item.categoryEn} ${item.extension}`.toLocaleLowerCase();
+    return (subject === 'all' || item.category === subject)
+      && (kind === 'all' || (kind === 'pdf' ? item.kind === 'pdf' : item.kind !== 'pdf'))
+      && (!query || text.includes(query));
+  });
+  rows.innerHTML = matches.map(item => {
+    const reading = item.viewer ? `<a href="${item.viewer}">在线阅读 (PDF.js)</a>` : '';
+    const download = `<a href="${item.url}" download>${item.kind === 'pdf' ? '下载 PDF' : '下载文件'}</a>`;
+    const pages = item.pages ? `${item.pages} 页` : '页数未读取';
+    return `<tr>
+      <td data-label="文件"><div class="file-name">${escapeHtml(item.name)}</div><div class="file-sub">${item.extension} · ${item.size}</div></td>
+      <td data-label="主题"><div class="category-zh">${escapeHtml(item.categoryZh)}</div><div class="category-en">${escapeHtml(item.categoryEn)}</div></td>
+      <td data-label="页数 / 大小"><span class="meta page-count">${pages}</span><br><span class="meta">${item.size}</span></td>
+      <td data-label="操作"><div class="links">${reading}${download}</div></td>
+    </tr>`;
+  }).join('');
+  empty.hidden = matches.length !== 0;
+  count.textContent = `${matches.length} / ${catalogue.length} 项`;
+}
+function escapeHtml(value) { return value.replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char])); }
+search.addEventListener('input', render);
+document.querySelectorAll('[data-subject]').forEach(button => button.addEventListener('click', () => {
+  subject = button.dataset.subject;
+  document.querySelectorAll('[data-subject]').forEach(item => item.setAttribute('aria-selected', String(item === button)));
+  render();
+}));
+document.querySelectorAll('[data-kind]').forEach(button => button.addEventListener('click', () => {
+  kind = button.dataset.kind;
+  document.querySelectorAll('[data-kind]').forEach(item => item.setAttribute('aria-selected', String(item === button)));
+  render();
+}));
+render();
 </script>
-
-<div id="content" class="full-screen">
-<h1 id="intro">前言</h1>
-<p>该网站托管在GitHub上，你可以参看<a href="https://github.com/jiyouhai/my-math-notes" target="_blank">该项目的GitHub仓库</a>来查看和编写源代码</p>
-<p>在此，分享一些我的相关感悟。</p>
-<p>如果你是一个高中生进入大学之后，会发现，大学的生活和高中的生活有着巨大的不同。如果你是一个本科生，也许我的经历会给你带来一些帮助。</p>
-<p>大学和高中最大的区别在于大学更加自由了，你能够自己支配你的每一天的时间数学系的老师鲜有点名的，所以说你甚至可以一周一天都不去上课，或者一周都在外面玩，甚至不回宿舍，因为宿舍也没有人会管理你是否在。</p>
-<p>这个网站除了天津大学大一大二本科生培养计划之外，还会设计保研考研出国相关的内容，我会把我的浅见留在这里。</p>
-<p>作为天津大学的学生，你有一些地方需要提前知道。我在此把常见的信息渠道列出：<a href="https://wiki.tjubot.cn" target="_blank">北洋维基</a>，这个是一个综合平台，就是天大的各种事基本都能在里面搜索到，所以这个平台一定要详细记住。校园集市，这个是基于微信的一个东西，你需要添加小助手的微信然后进入群聊，有点像微博，可以发帖，可以卖东西之类的，微信号：TJU1002，天津大学二手物品的各种群。</p>   
-<p>另外，如果你希望和我一起创作这个网站，你可以加入贡献者行列。我个人有很多不够了解的地方。我的个人微信号Zyxxw20091021。我希望如果网站对你有帮助的话咱们一起来贡献这个网站，你每学期上了课之后和我一起更新它。</p>
-<p>在专业课程指导中我确保了所有PDF都是能看清晰的，但是你如果还想要更清晰的文件可以访问这个网站的<a href="https://github.com/jiyouhai/my-math-notes/tree/main/PDFs" target="_blank">github仓库文件</a>，因为链接文件有大小限制所以很多文件我都进行了适当的压缩。</p>
-<p>最后，我深知，信息差是永远无法改变的。即使是在同一个学校，同一个班级。有一些人就是乐意去多问多了解各种资源，有一些人不会。但这个网站能让你比较轻松地获得很多信息。</p>
-<h2 id="college-beginning">初入大学</h2>
-
-<p>如果你是一个新生，进入大学后，你会发现大学和高中截然不同，你可以不去上课，你可以夜不归宿，你可以做想做的任何事。自由就是高中和大学最大的区别。</p>
-<p>你可以阅读<a href="https://www.zhihu.com/question/352024044/answer/873766395" target="_blank">大学的努力和高中有什么区别，应改掉哪些高中的思维方式？</a></p>
-<p>你要谨记的是，你需要想好自己未来三五年的路大概怎么走。</p>
-<p>下面，我将简单介绍一下大学未来的出路。</p>
-
-<h2 id="future-prospects">毕业前途</h2>
-<p>再写毕业前途之前，首先来跟你简单聊一聊天津大学的培养计划。天津大学的培养计划在你的选课那个网站里。培养计划上写了你什么时候被推荐选哪些课以及哪些课（专业选修）上满多少学分就可以不上了。天津大学四年制本科生毕业年限是三到六年，本科生主要课程其实在大三就已经结束了。只要你满足了培养计划的要求，你就可以毕业了。意味着你可以三年毕业或者延毕。也意味着你其实可以不一定按照培养计划的选课方案来选课，如果不是选你对应年纪的课可以联系教务。比如说大二上学期如果你觉得课太多了可以不选一些不影响修读接下来课程的课比如抽象代数，大学物理等。然后大三的时候再联系教务选这些课。毕业要求全都写在培养计划里了，大家可以根据自己的需要选课。另外，选课网站你每学期考试完了出分之后，你也可以直接查看计划完成情况就不用评教这些课就可以看你那门课的分数。</p>
-<p>有一个全校选修课评价课程的微信小程序叫“天大选课通”，你在选全校选修之前可以参考一下这个微信小程序。我上过的一些给分等等很不错的课：人与社会，神奇的化学，人工智能与教育，创意摄影，全国大学生数学竞赛...我没上过的据说很好的课：幸福学，人民军队经典战役解读，两岸关系四十年...</p>
-
- <h3 id="higher-ed">升学</h3>
-<p>升学分为保研，考研和出国，下面我将分别为你介绍。</p>
- <h4 id="master-recommendation">保研</h4>
-<p>天大数院保研率大概这样：</p>
-<p>表格：数学学院 2023 年推免统计</p>
-<table>
-    <thead>
-        <tr>
-            <th style="text-align: center;">专业名称</th>
-            <th style="text-align: center;">专业人数</th>
-            <th style="text-align: center;">可申请加分人数</th>
-            <th style="text-align: center;">推免录取人数</th>
-            <th style="text-align: center;">推免率</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td style="text-align: center;">
-                <strong>数学与应用数学</strong><br>
-                <strong>（求是数学班）</strong>
-            </td>
-            <td style="text-align: center;">21</td>
-            <td style="text-align: center;">18</td>
-            <td style="text-align: center;"><strong>12</strong></td>
-            <td style="text-align: center;"><font style="color:red;"><strong>57.14%</strong></font></td>
-        </tr>
-        <tr>
-            <td style="text-align: center;"><strong>数学与应用数学</strong></td>
-            <td style="text-align: center;">45</td>
-            <td style="text-align: center;">15</td>
-            <td style="text-align: center;"><strong>10</strong></td>
-            <td style="text-align: center;"><font style="color:red;"><strong>22.22%</strong></font></td>
-        </tr>
-        <tr>
-            <td style="text-align: center;"><strong>数据科学与大数据技术</strong></td>
-            <td style="text-align: center;">34</td>
-            <td style="text-align: center;">11</td>
-            <td style="text-align: center;"><strong>7</strong></td>
-            <td style="text-align: center;"><font style="color:red;"><strong>20.59%</strong></font></td>
-        </tr>
-        <tr>
-            <td style="text-align: center;"><strong>总计</strong></td>
-            <td style="text-align: center;"><strong>100</strong></td>
-            <td style="text-align: center;"><strong>44</strong></td>
-            <td style="text-align: center;"><strong>29</strong></td>
-            <td style="text-align: center;"><font style="color:red;"><strong>29%</strong></font></td>
-        </tr>
-    </tbody>
-</table>
-
-<p>保研最看重的是你大学前三年的所有成绩，每一科都不能落下。</p>
-<p>保研也需要考试，你的成绩只是为了拿到保研资格，但是拿到保研资格之后，你需要去各个学校参加相关的保研夏令营之类的东西，并且要联系导师。保研夏令营一般来说会有考试之类的，笔试面试都有，考察你的专业知识等等。</p>
-
- <h4 id="postgraduate-entrance">考研</h4>
-<p>考研的话前面两年半可以轻松一些，后面一年需要累一些，或者后面一年多。考研在每年的十二月份，也就是你大四的上学期接近结束。</p>
-<h4 id="abroad">出国</h4>
-<p>如果本科申请和保研很像，需要你前三年的成绩比较不错才能有去比较好的学校的机会。</p>
-<p>但是学校有很多中外合作项目，可以实现以较低的分数或者GPA去更好的学校。</p>
-<p>常见的有天津大学和爱丁堡大学的2+2本科联合培养项目。（机械、数学、化工）</p>
-<p>天津大学数学学院和新加坡国立大学的3+1+1的本硕联合培养项目。</p>
-<p>天津大学数学学院和英国曼彻斯特大学的2+2本科联合培养项目。</p>
-<p>天津大学数学学院和澳洲昆士兰的大学的2+2本科联合培养项目。</p>
-<p>出国一般你可以选择申请硕士和直博，硕士的好处在于一般年限都比较短，或者能为你申请PhD也就是博士有一定的助力。</p>
-<p>如果你想做学术，其实出国是一个很棒的选择，无论你之后是否回国，一个海外经历能够帮助你更好地在学术界生存下去。</p>
-<p>本科生申请博士的话除了英国以外的大部分地区都是免费的，比如香港，美国，新加坡。因为数学这个专业事实上本科你是很难进行科研活动的，所以如果你一直在天津大学就读的话你需要有一个很不错的GPA。不仅仅免费啦，相当于一个月两万块左右人民币，还是不少的。</p>
-<p>一般步骤是大二下到大三上这个期间就开始跟你目标学校的导师套瓷。套瓷就是发邮件给你的目标导师，内容大概是你提前阅读的导师的论文或者是你自己之前做的什么项目，有什么结果。然后大四上申请，之后如果拿到offer，大四的时候去读PhD。</p>
-
- <h3 id="employment">就业</h3>
-<p>要就业就要提前做好准备，比如各个寒暑假要去找那种比较好的公司实习，注意不是苦力不是光拿钱不成长的那种，一定得是你能学到本领的那种。
-
-</p>
-<p>招聘要求可以下载比如说像Boss直聘这样的app去了解招聘需求，搜索实习。无论什么专业，事实 上就业的话所需要用到的技能都是欠缺的，你需要自己去了解企业的需要然后针对性地培养所需要的技 能。国内无论什么大学，事实上都没有直接培养你就业所需要的技能，而且大部分人本科学到的东西工 作中都没有用到。用到的更多是你通过学习这些东西所培养的自学能力，组织共同完成一些项目的能力。</p>
-
-<p>无论你想做什么，我建议你早做规划，有一个三到五年的短期规划最好</p>
-
-
-    
-
-  <h1 id="course-guide">专业课程指导</h1>
-    <p>我来天大的最开始，最忧心的一件事儿就是课程和教材找不到答案。所以我的大一上学期过得很艰难，当时就是各种教材各种地方想办法拼凑出课后习题的答案。我们学校有学业辅导，学业辅导讲师一般由高年级同学担任。有一些人会把答案发出来，有一些人不会，有一些人只会上课讲部分题目，有一些人会全讲。怎么说呢，这个学业辅导质量参差不齐，希望以下部分能够帮助到大家。另外，希望阅读该网站的你们作为亲历者，当你们上完一学期的课之后，也回来修订，增删这个网页内的很多内容。</p>
-    <p>以上也是我做这个网页的初衷，我希望能解决大家作业和答案相关问题，并且把我学过课程的电子版教材推荐网课分享给大家</p>
-    <h2 id="first-year-fall">大一上</h2>
-    <h3 id="math-analysis-a">数学分析A</h3>
-    <p>数学学院的数学分析一般来说有两个课程体系，当然内容都差不多，一个课程体系使用的教材是伍胜健的数学分析系列，一个课程体系使用的教材是周泽华曾红刚等老师编写的数学分析教材，也是天津大学自己的数学分析教材。我只有伍胜健数学分析的答案。</p>
-    <a href="https://jiyouhai.github.io/my-math-notes/PDFs/伍胜健-数学分析-第一册_compressed.pdf" target="_blank">伍胜健-数学分析-第一册</a>
-    <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/伍胜健数学分析A答案.pdf" target="_blank">伍胜健数学分析A答案</a></p>
-    <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/周泽华数学分析老教材1.pdf" target="_blank">周泽华数学分析老教材上</a></p>
-    <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/周泽华数学分析老教材2.pdf" target="_blank">周泽华数学分析老教材下</a></p>
-    <p>我找一下周泽华的数学分析A有没有人有答案，如果没有的话只能23级同学帮忙写出来联系我然后po上来了。</p>
-    <p>不过数学分析的很多答案都可以网上搜出来比如用大学搜题酱等软件。</p>
-    <p>数院老师一般都不点名或者很少点名，如果你想要自学不听课的话推荐<a href="https://www.bilibili.com/video/BV15v411g7VP/?spm_id_from=333.337.search-card.all.click" target="_blank">陈纪修数学分析</a>，讲得也非常清楚明白。</p>
-    <p>不过据说周泽华老师从22级大一下开始说要点名并且要以后严抓，如果不在后果比较严重。不过迄今为止周泽华老师考试画题，考场全是原题，不知是否以后会改。</p>
-    <p>由22级提供的：<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/2022-2023数学分析A期末试卷.pdf" target="_blank">2022-2023数学分析A期末试卷（周泽华）</a></p>
-   <h3 id="advanced-algebra-a">高等代数A</h3>
-<p>这个课只能自学偏多。可以参考：</p>
-<ul>
-  <li><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/线性代数应该这样学_compressed.pdf" target="_blank">线性代数应该这样学中文版</a>  <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/LADR.pdf" target="_blank">英文版</a>。这个内容前面几章和孙院讲稿很像。</li>
-  <li>席南华<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/基础代数1_compressed.pdf" target="_blank">基础代数1</a> <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/基础代数2_compressed.pdf" target="_blank">基础代数2</a>。孙院讲稿几乎就按着这两个教材编写的。</li>
-  <li>你们的教材：<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/孙笑涛高等代数.pdf" target="_blank">孙笑涛高等代数</a></li>
-  <li><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/高代A答案_缺第四章.pdf_compressed.pdf" target="_blank">孙笑涛高等代数A答案缺第四章</a>  <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/高代A第四章.pdf" target="_blank">高代A第四章</a>，不全的只能等看网站的你们来补充了。</li>
-
-</ul>
-<p>当然也可以参考网课复旦大学谢启宏老师的高等代数或者清华大学丘维声老师的高等代数，但是孙笑涛老师讲的顺序和这些市面上流行的课程顺序很不一样，但大体来讲一学期内容相仿，高代AB整体算起来的话其实多了一个射影几何的部分。</p>
-<p>复旦大学谢启宏老师的高等代数b站链接：<a href="https://www.bilibili.com/video/BV1mJ411r7ZB/?spm_id_from=333.337.search-card.all.click&vd_source=9cda3f9bebeb9e6d0e8ac9cf8393400c" target="_blank">复旦大学谢启宏老师的高等代数</a></p>
-<p>复旦习题课：<a href="https://www.bilibili.com/video/BV1X7411F7fK/?spm_id_from=333.337.search-card.all.click&vd_source=9cda3f9bebeb9e6d0e8ac9cf8393400c" target="_blank">复旦习题课</a></p>
-<p>北京大学丘维声老师的高等代数b站链接：<a href="https://www.bilibili.com/video/BV1k3411e7iP/?spm_id_from=333.337.search-card.all.click&vd_source=9cda3f9bebeb9e6d0e8ac9cf8393400c" target="_blank">北京大学丘维声老师的高等代数</a></p>
-<p>这两个老师的教材都附有学习指导，也有答案，看下b站评论区就行。</p>
-<p>21级根据复旦大学谢启宏老师以及孙院讲稿所写成的高代笔记。<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/高等代数A谢启鸿笔记_compressed.pdf" target="_blank">高等代数A谢启鸿笔记</a> <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/高等代数B谢启鸿笔记_compressed.pdf" target="_blank">高等代数B谢启鸿笔记</a></p>
-
-<h3 id="math-analysis-a-advanced-algebra-a">数学分析A/高等代数A专题(Latex)</h3>
-
-<p>某一些老师比如周泽华的专题课会有考试，一般是开卷考试。但除了周泽华老师更多情况下专题课需要用Latex格式写一篇论文作为期末提交的作业。另外理工科的论文大多数都是用Latex编译，所以建议你一定要学习Latex的使用并且勤加练习。</p>
-
-<p>上课的话，数学分析专题21级是刘志新老师和周泽华老师，高代专题21级是马文均老师和田文义老师，评价是：高等代数专题马老师和田老师讲的很好，虽然感觉很枯燥但是都感觉是有认真备课的仔细听都有收获。21级田文义老师是照着线性代数应该这样学讲的。</p>
-
-<p>你上过课的老师其实都可以去他们的学院主页上看下他们的研究方向和教育经历，然后如果你有兴趣可以跟他们聊天。一般来说老师们都很乐于和你聊天的，可以去他们办公室里坐一坐啥的。</p>
-
-<p>Latex是一种编程语言，主要用来输出数学公式也可以用来画一些简单的矢量图比如曲线立方体之类的(用tikz宏包)，它的主要优点是排版特别方便，公式特别好看。</p>
-
-<p>其他很多专业也需要用到，转专业的朋友们由于没上这两个课所以需要自己了解一下Latex。</p>
-
-<p>Latex安装流程你可以查阅下面内容或者<a href="https://flowus.cn/share/66110e84-b24a-4cd5-b8a7-2ba2afb35a30" target="_blank">Latex下载教程</a></p>
-
-<p>如果你是Mac用户：</p>
-
-<ol>
-<li>第一步，我们要安装一个叫做MacTeX的LaTeX发行版。访问<a href="http://www.tug.org/mactex/" target="_blank">MacTex</a>，然后点击"Download"按钮，下载MacTeX。这可能需要一些时间，因为这个文件比较大。</li>
-
-<li>下载完成后，打开下载的文件，开始安装过程。这就像安装其他Mac应用一样简单。只需要按照屏幕指示进行就可以了。</li>
-
-<li>安装完毕后，在"Applications"文件夹中，你将找到一个叫做TeXShop的程序。这是你的LaTeX编辑器。打开它，让我们来创建第一个LaTeX文档吧。</li>
-
-<li>在TeXShop中，选择"File"菜单，然后选择"New"，创建一个新的文档。在这个新文档中，你可以开始编写LaTeX代码。例如，你可以试试这个简单的示例：</li>
-
-<pre>
-\documentclass{article}
-\begin{document}
-Hello, world!
-\end{document}
-</pre>
-
-<li>编写完毕后，点击菜单栏的"Typeset"按钮，你的LaTeX代码就会被编译，同时在新的窗口中展示生成的PDF文件。</li>
-</ol>
-
-<p>如果你是Windows用户：</p>
-
-<ol>
-<li>首先，我们需要下载和安装<a href="https://miktex.org/download" target="_blank">MikTeX</a>，这是一个适合Windows的LaTeX发行版。，然后点击"Download"按钮下载MikTeX。</li>
-
-<li>下载完成后，打开安装文件，按照屏幕提示进行安装。这和安装其他Windows应用程序一样简单。</li>
-
-<li>接下来，我们需要一个LaTeX编辑器。一个好的选择是<a href="http://www.texstudio.org/" target="_blank">TeXstudio</a>，点击"Download"按钮下载TeXstudio。下载完成后，打开安装文件，按照屏幕提示安装。</li>
-
-<li>现在，我们的工具已经准备就绪。打开TeXstudio，选择"File"菜单，然后选择"New"，创建一个新的LaTeX文档。你可以尝试用上面的示例代码开始。</li>
-
-<li>完成编写后，点击工具栏上的"Build & View"按钮，TeXstudio就会为你编译代码并显示生成的PDF文件。</li>
-</ol>
-
-<p>这里我给大家一个<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/天大tex模板.zip" download>天大latex模板.zip</a>，记得看我写的注释。</p>
-
-<p>推荐<a href="https://github.com/ElegantLaTeX/ElegantPaper" target="_blank">ElegantPaper</a>等系列，也在github上。这个需要魔法才能打开。</p>
-
-<p>如果你不想在自己的电脑上下载Latex编辑器，我推荐可以在线编辑的<a href="https://www.overleaf.com" target="_blank">overleaf网站</a></p>
-
-<p>Latex的教材，也是一个<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/Latex使用说明.pdf" target="_blank">Latex使用说明</a></p>
-   
-<p>关于Latex完成大作业，很多时候需要你水论文，也就是从一些现成的教材和参考资料上找公式等等，这样你就需要一个图片或者PDF直接转为Latex语言的方法，那么有一个这样的工具叫做<a href="https://mathpix.com" target="_blank">Mathpix</a>，你注册之后会有免费额度，总之够你用了。另外如果用edu邮箱，也就是天大的教育邮箱注册免费额度会多一些。天大教育邮箱的申领请在<a href="https://wiki.tjubot.cn">北洋维基</a>查阅。</p>
-
-<p>如果你加入了一些Latex社群提问或者想找人提问，请你参阅<a href="https://github.com/latexstudio/LaTeXFAQ-cn" target="_blank">Latex提问规范</a>。需要魔法才能打开。</p>
-    <h2 id="first-year-spring">大一下</h2>
-    <h3 id="math-analysis-b">数学分析B</h3>
-   <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/伍胜健-数学分析-第二册_compressed.pdf" target="_blank">伍胜健-数学分析-第二册</a> </p>
-   <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/伍胜健2答案_compressed.pdf" target="_blank">伍胜健-数学分析-第二册答案</a> </p>
-   <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/数学分析B部分答案_compressed.pdf" target="_blank">周泽华数学分析B部分答案</a> </p>
-   <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/2022-2023数学分析B期末试卷.pdf" target="_blank">2022-2023数学分析B期末试卷（周泽华）</a></p>
-   <h3 id="advanced-algebra-b">高等代数B</h3>
- <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/高等代数B答案.pdf_compressed.pdf" target="_blank">高等代数B答案</a></p>
-    <h3 id="math-analysis-b-advanced-algebra-b">数学分析B/高等代数B专题</h3>
-   <p>参考<a href="#math-analysis-a-advanced-algebra-a">跳转到数学分析A/高等代数A专题(Latex)</a></p>
-    <h3 id="computer-language">计算机语言（C++）</h3>
-<p>计算机语言教材：</p>
-<p>这门课期末老师划范围，你需要备考的话得准备一下选择题，大题都在她画的里。选择题看往年天津大学学校C++的试卷的选择题就可以了，考前背一下能拿到不错的分数。</p>
-<p>这门课还有很多上机的学时，意思是你需要去机房（机房一定得去，但可以带着自己的电脑），完成王萍老师给出的一些作业。王萍老师不定期点名，还是得去。王萍老师用的也就是老教材，学校订的话发新教材，新教材太大了我传不上来，不过我上传到了zlib上，大家可以去那里下载，搜索C++程序设计教程。</p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/C++老教材1_compressed.pdf" target="_blank">C++老教材1</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/C++老教材2_compressed.pdf" target="_blank">C++老教材2</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/上机作业.zip" download>C++上机作业.zip</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/1_2019c++期末考试题.pdf" target="_blank">2019c++期末考试题</a> <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/非数Cpp合集.pdf" target="_blank">非数Cpp合集</a>，后面这个链接可以来练练选择题。21级22级都有考选择题。</p>
-
-  
-
-
-    <h2 id="second-year-fall">大二上</h2> 
-    <h3 id="probability-theory">概率论</h3>
-    <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes@master/PDFs/概率论基础%20第三版%20李贤平%20_副本.pdf" target="_blank">概率论教材</a>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes@master/PDFs/概率论习题及答案_compressed.pdf" target="_blank">概率论习题及答案</a></p>
-<p>   <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes@master/PDFs/概率论期中试卷和答案.pdf" target="_blank">概率论期中试卷和答案</a></p>
-    <h3 id="ode">常微分方程（ODE）</h3>
-<p>这门课同样被分为求是班和非求是班</p>
-<p>这两个老师所用到的讲稿和教材不一样作业也不一样。</p>
-<p>求是班的老师从2021级开始是汪更生老师，非求是班的老师是甘在会老师。这两个老师讲课都听不太懂。你们自行感受，如果不想听自学就好。汪更生老师最后考试全是原题。</p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/常微分方程讲义汪更生_副本.pdf" target="_blank">汪更生常微分方程讲义</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/时间最优控制理论_副本.pdf" target="_blank">汪更生常微分方程讲义：时间最优控制理论</a></p>
-
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/汪更生常微分方程作业.pdf" target="_blank">汪更生常微分方程作业</a>有一次缺少了但是答案里有</p>
-
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/常微分方程作业答案1.pdf" target="_blank">汪更生常微分方程作业答案1</a> <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/常微分方程作业答案2.pdf" target="_blank">汪更生常微分方程作业答案2</a>缺少了第二次</p>
-
-<p>甘在会老师教材：</p>
-<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/常微分方程教程%20(丁同仁%20李承治)%20(z-lib.org).pdf" target="_blank">丁同仁常微分方程</a>
-<p>甘在会老师答案：</p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/常微分方程教程丁同仁第二版答案.pdf" target="_blank">丁同仁常微分方程答案</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/常微分方程习题2.pdf" target="_blank">常微分方程作业答案</a>，<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/常微分方程知识点总结.pdf" target="_blank">常微分方程知识点总结</a>，这两个是21级写的作业答案和知识点总结</p>
-
-<p>这门课自学的话我推荐的网课是
-<a href="https://www.bilibili.com/video/BV1bx411s7pb/?spm_id_from=333.337.search-card.all.click&vd_source=9cda3f9bebeb9e6d0e8ac9cf8393400c" target="_blank">四川大学的常微分方程</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/川大常微分方程教材1.pdf" target="_blank">四川大学常微分方程教材</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/川大常微分方程教材2.pdf" target="_blank">四川大学常微分方程教材2</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/常微分方程学习指导张伟年.pdf" target="_blank">四川大学常微分方程答案</a></p>
-
-    <h3 id="math-analysis-c">数学分析C</h3>
-   <p> <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/伍胜健-数学分析-第三册.pdf" target="_blank">伍胜健-数学分析-第三册</a>  <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/伍胜健3答案_compressed.pdf" target="_blank">伍胜健-数学分析-第三册答案</a> </p>
-
-<p>周泽华的参见数学分析A那里</p>
-    <h3 id="abstract-algebra">抽象代数</h3>
-<p>这门课很难，孙院的教材写得很抽象，略去了很多步骤。21级是孙笑涛授课，他讲得很抽象，同样需要自学偏多。下面这个PDF是我用手机扫描的，模论和最后一节的习题没扫。模论没讲，最后那几页习题见答案里，答案里有最后的习题内容。</p>
-<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/孙笑涛抽象代数.pdf" target="_blank">孙笑涛抽象代数</a>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/抽象代数作业答案.pdf" target="_blank">抽象代数21级作业答案</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/2020级抽代期末考试题及答案.pdf" target="_blank">2020级抽代期末考试题及答案</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/2022抽象代数期中参考答案.pdf" target="_blank">抽象代数21级期中试卷及答案</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/抽象代数21年试卷.JPG" target="_blank">抽象代数21级期末试卷</a></p>
-
-    <h2 id="second-year-spring">大二下</h2>
-    <h3 id="real-function">实变函数</h3>
-<p>求是班是沈瑞鹏老师，他水平特别高，讲课特别好。他是北大数院本科然后在世界前十的芝加哥大学读了PhD，MIT做了博后。沈老师最后考试也比较温柔，有选择填空。</p>
-
-<p>数学类于怀强老师，讲课很难懂但最后考试特别容易，划的题很准。</p>
-
-<p>建议上课去求是班听最后考试在于怀强老师那里。</p>
-
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/实变函数论周民强.pdf" target="_blank">实变函数论周民强</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/实变函数求是班习题课.pdf" target="_blank">实变函数求是班习题课</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/实变函数周民强所有答案.pdf" target="_blank">实变函数周民强所有答案</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/实变函数讲义1.pdf" target="_blank">沈瑞鹏实变函数1</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/实变函数讲义2.pdf" target="_blank">沈瑞鹏实变函数2</a></p>
-
-    <h3 id="complex-function">复变函数</h3>
-   <p>求是班何玪老师，讲课很难懂，考试特别难，虽然你做不会但是会捞。</p>
-<p>数学类曾红刚老师。讲得很棒，考试有很多作业题以及课上提到要仔细思考的题目考试一定会考到。</p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/曾红刚复变函数讲义.pdf" target="_blank">曾红刚复变函数讲义</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/曾红刚复变函数答案助教版_output.pdf" target="_blank">曾红刚复变函数答案助教版</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/曾红刚复变函数答案助教版_output.pdf" target="_blank">曾红刚复变函数答案助教版</a></p>
-
-<p>所用教材是Ahlfors的复分析，只讲了前五章：</p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/复分析教材.pdf" target="_blank">复分析教材</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/复分析教材英文版.pdf" target="_blank">复分析教材英文版</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/曾红刚复变函数试卷.pdf" target="_blank">曾红刚复变函数试卷</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/复分析教材英文版.pdf" target="_blank">复分析教材英文版</a></p>
-
-
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/曾红刚复变函数答案1.pdf" target="_blank">曾红刚复变函数答案1</a>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/曾红刚复变函数答案2.pdf" target="_blank">曾红刚复变函数答案2</a>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/曾红刚复变函数答案助教版_output.pdf" target="_blank">曾红刚复变函数答案助教版</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/求是班复变函数讲义.pdf" target="_blank">求是班复变函数讲义</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/求是班复变函数作业及答案.pdf" target="_blank">求是班复变函数作业及答案</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/求是班复变函数十二次作业.pdf" target="_blank">求是班复变函数十二次作业</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/求是班复变函数十二次作业参考.jpg" target="_blank">求是班复变函数十二次作业参考</a></p>
-<p>何玲老师说考试试卷和第十二次作业很像，十二次作业一般来说可以看作类似考题。</p>
-
-    <h3 id="topology">拓扑学</h3>
- <p>所用的是自编讲义：</p>
- <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/拓扑学作业及答案.jpg" target="_blank">拓扑学作业及答案</a></p>
-
-
-    <h3 id="math-statistics">数理统计</h3>
-  <p>所用教材为</p>
-  <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/应用数理统计_compressed.pdf" target="_blank">应用数理统计</a></p>
-
-<p>所用PPT：</p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/数理统计PPT.pdf" target="_blank">数理统计PPT</a></p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/数理统计全部作业答案(1).pdf" target="_blank">数理统计作业答案</a></p>
- 
-
-    <h3 id="math-model">数学模型</h3>
-<p>这个课如果是缑葵香老师，给分很好，开卷考试。建议选一下。</p>
-
-    <h3 id="database">数据库</h3>
-  <p>这个课学分高，考前画题给分好，也可以选一下。</p>
-  <p>王萍老师的数据结构给分分为三部分，课程签到，上机作业和期末考试三个部分。</p>
-<p>课程签到几乎每节课都有，但是请假无需开假条，在微信群说一声即可</p>
-<p>上机作业每年几乎一样</p>
-<p>期末考试三道编程题十分简单，简答题基本上都划上了 填空选择有些不是很直观，可以做一下配套的习题</p>
-<p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/数据结构上机.zip" download>数据结构上机作业.zip</a> <a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/数据结构题.zip" download>数据结构上机题.zip</a>，这两个是不同21级同学提供，都可以参考。</p>
-
-    <h3 id="number-theory">数论</h3>
- <p>考试闭卷，百分之五十，分数不算差。</p>
- <p>数论的话高中学过竞赛来学这个课就无压力，最多就是后面那一块有点困难，大部分题是书上原题，最后两个题不是原题的样子，想拿满分有一定难度，90+的话比较容易，把书上的例子和作业全部背过，平时作业全交就差不多，平时成绩比例会调整的很高让每个人都过。上课有一次课堂展示的机会，通过展示可以拿到宗传明的推荐信。</p>
- <p>总的来说建议学过竞赛就可以报，没学过想学学数论也可以报，只是为了刷加权不太建议，容易最后一题20分写不出来翻车。</p>
- <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/数论选讲(1).pdf" target="_blank">上课所用的讲义</a></p>
- <p>期中考试以作业的形式上交，<a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/数论期中.pdf" target="_blank">期中试题及答案</a></p>
- <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/数论作业答案.pdf" target="_blank">平时作业答案部分</a></p>
- 
- <h2 id="financial-math">金融数学</h2>
- <div>
-     <h3 id="third-year-fall">大三上</h3>
-     <p>专业必修：测度论，多元统计分析，泛函分析</p>
-     <p>专业选修：专业英语</p>
-     <h3 id="measure-theory">测度论</h3>
-     <p>王凤雨老师讲的非常好，非常专业，如果能做到及时复习与预习会收获很大</p>
-     <p>测度论是应数的专业选修课，金融数学专业必修，这门课学习的话对数分，实分析和概率论的要求比较高，主要是各种极限，收敛相关，特别是实分析里的收敛理论要求比较熟练</p>
-     <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/概率论基础.pdf" target="_blank">测度论教材</a></p>
- 
-     <h3 id="multivariate-statistical-analysis">多元统计分析</h3>
-     <p>结课方式是论文，可以自学一下R软件，收获会很大，对于以后想在统计方面继续研究的同学很有帮助</p>
-     <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/应用多元统计分析1.pdf" target="_blank">应用多元统计分析上</a></p>
-     <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/应用多元统计分析2.pdf" target="_blank">应用多元统计分析下</a></p>
- 
-     <h3 id="professional-english">专业英语</h3>
-     <p>讲述数学相关的英语专业术语，对于阅读外文文献有很大帮助，课上和结课分别会要求做一个pre</p>
-     <h3 id="third-year-spring">大三下</h3>
-     <p>专业必修：保险精算，金融随机分析</p>
-     <h3 id="insurance-actuarial">保险精算</h3>
-     <p>赵慧老师是绝世好老师，讲课细致认真，十分负责，该课程主要讲述和保险相关的内容，对于金融感兴趣的同学可以修读</p>
-     <p><a href="https://cdn.jsdelivr.net/gh/jiyouhai/my-math-notes/PDFs/精算学基础_compressed.pdf" target="_blank">精算学基础</a></p>
- 
-     <h3 id="financial-stochastic-analysis">金融随机分析</h3>
-     <p>鲍老师讲课十分专业，该课程中英文结合，呈现更好的授课方式，让学生能更好地理解十分抽象的知识</p>
-     <p>鲍老师绝世好老师，人很和蔼，但是他虽然不点名但是会记得你去没去上课，基本不会挂人。</p>
-</div>
-
-<h2 id="qiu-shi-math">求是数学班</h2>
-<p>该学长未来的方向应该是计算数学或者控制论，介绍课程的时候可能会不可避免地有一些个人偏好，大家可以选择性参考。</p>
-<h3 id="third-year-fall">大三上</h3>
-<p>专业必修：偏微分方程，泛函分析，组合数学，微分几何</p>
-<p>这四门课程都属于本科阶段的核心课程，建议都多花功夫，大家可以根据自己的兴趣方向在某些科目上进行拓展学习。</p>
-<h3 id="partial-differential-equations">偏微分方程</h3>
-<p>求是班单独授课。偏微分方程非常非常重要。我不太清楚求是班偏微分方程课程的老师是否会更换。徐甜老师使用的是自己的讲义，讲的也比较清楚。偏微分方程本身就是数学中最深奥的方向之一，这个领域有很多很艰深的问题。更不用说应用于实际问题的偏微分方程数值解研究，这是计算数学一个很重要的方向。许多方向的研究都很难绕开偏微分方程，建议好好学。基础比较好的同学可以开一下变分法的讨论班作为拓展知识。</p>
-<h3 id="functional-analysis">泛函分析</h3>
-<p>与数学与应用数学专业一起上课，难度偏简单（讲的难度不太够，不是泛函分析简单）。分析基础扎实一点的话理解许老师讲义是完全没问题的，建议配套胡适耕或者张恭庆老师的书。泛函分析基本上可以说是本科阶段分析学集大成的学科，很多数学方向都与泛函分析关系紧密（我去上交面试计算数学方向被问的问题：你觉得泛函分析的知识能怎么应用到最优化中）。咱们学的东西去应对其他学校泛函分析的面试问题是不太够的，可以多学。老师给分可以。
-    </p>
-<h3 id="combinatorial-mathematics">组合数学</h3>
-<p>同样大家一起上课。季青老师讲的比较详细，但是播放ppt会比较快，建议上课前预习一下。老师上课会和同学互动，有些作业题会当堂让同学上黑板做，大家可以讨论互相借鉴。作业压力不大，上课认真听就可以。考试多复习做过的作业题和书上的例题，通过问题不大，拿高分较难。感兴趣的同学可以多学，组合的应用还是比较广泛的。</p>
-<h3 id="differential-geometry">微分几何</h3>
-<p>求是班单独授课。戴嵩老师使用的是自己的讲义，英文。整个课程的框架更偏向黎曼几何，与其他学校所学的微分几何课可能不太一样。戴老师讲的相当好，感兴趣的同学可以去找戴老师做做讨论班，多学一点黎曼流形的知识。</p>
-<h3 id="third-year-spring">大三下</h3>
-<p>专业选修：数值分析，最优化</p>
-<h3 id="numerical-analysis">数值分析</h3>
-<p>好像有种说法，没学过数值分析不算学过应用数学。数值分析每年授课的老师有可能会不同，2020级是谢满庭老师授课。谢老师人非常好，教的也很详细。因为这门课程的内容真的很重要，我建议本学期如果没有要紧的事情或者课程冲突的话，可以都来选一下。很多学校的数值分析都是必修课，如果咱们院要征集把数值分析改为必修的建议，我会投支持票。</p>
-<p>数值分析不仅仅与计算数学方向有关，很多实际问题都离不开这些基本问题：差值，拟合，函数逼近，数值积分，解方程组，解特征值等等。学过数值分析，之后研究生可供选择的方向会更多的。（从另一个方面说，5.5学分的课，建议好好考虑一下。好好学了就有一次冲加权的机会；摆烂分数低就会很拉分，不如不选）</p>
-<h3 id="optimization">最优化</h3>
-<p>好课，黄老师教的太好了，当之无愧的业内专家。作业和考试难度都不高，老师会把知识点讲得深入浅出，学过之后受益匪浅，建议报。如果以后想做运筹学与控制论方向，最优化不能不学。</p>
-<h3 id="postgraduate-recommendation-experience">升学保研经验</h3>
-<p>今年是疫情结束之后保研的第一年，很多学校又回到了线下夏令营的形式。这意味着流程更多，持续时间更长，而且限制了一部分海王。最重要的一点是，很多学校原本是没有笔试的，现在会有笔试（倒在笔试很多次了，难受）。目前建议是多锻炼笔试能力，多做题，我们这一级很多人都在笔试的时候失利了。好好学专业课，其他的还不着急，大三第二学期再了解就行。专业基础就是自己的“火力”，千万不要让自己活力不足，要不然笔面试会很煎熬的（涌上了一些不好的回忆）。</p>
-<p>咱们学院的水平也越来越厉害了，如果没有特别好的学校作为选择的话，留本院是很不错的。对于想留本校的同学来说，大三下的事情不是很多，建议和老师们早早联系，确定一下要不要跟老师读研，然后再读一下老师推荐的书目或者办一些讨论班什么的，不要浪费时间。</p>
-
-
 </body>
 </html>

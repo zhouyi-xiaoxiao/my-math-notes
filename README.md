@@ -1,9 +1,9 @@
 # 天津大学数学系本科生指北
 
-本科阶段数学课程学习笔记与 PDF 资料合集，配套在线阅读入口（基于 PDF.js）：
+本科阶段数学课程学习笔记与 PDF 资料合集，配套可检索的双语目录与在线 PDF.js 阅读入口：
 
 - 在线入口：<https://zhouyi-xiaoxiao.github.io/my-math-notes/>
-- 仓库内浏览：直接打开根目录 `index.html`、`web/viewer.html` 或对应课程目录中的 PDF 文件。
+- 仓库内浏览：直接打开根目录 `index.html`，使用搜索、主题筛选或文件类型筛选，也可打开 `web/viewer.html` 阅读单份 PDF。
 - 许可协议：CC BY 4.0（见 `LICENSE`）；引用方式见 `CITATION.cff`。
 
 ## 常见问题 / FAQ

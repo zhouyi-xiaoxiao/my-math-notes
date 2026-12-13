@@ -2,7 +2,7 @@
 > A Chinese undergraduate mathematics guide with a PDF collection and a PDF.js-based reader entry point.
 
 ## Entry points
-- `index.html` is the repository landing page and redirects to the guide reader.
+- `index.html` is the bilingual repository landing page with searchable catalogue and local PDF.js reading links.
 - `PDFs/` contains the published study materials.
 - `web/` and `build/` contain PDF.js viewer assets.
 
