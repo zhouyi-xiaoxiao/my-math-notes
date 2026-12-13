@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Tianjin University Mathematics Notes"
+message: "If you use this work, please cite it."
+type: software
+authors:
+  - family-names: Zhouyi
+    given-names: Xiaoxiao
+    affiliation: University of Bristol
+    website: https://zhouyixiaoxiao.com/
+repository-code: https://github.com/zhouyi-xiaoxiao/my-math-notes
+url: https://zhouyi-xiaoxiao.github.io/my-math-notes/
+license: CC-BY-4.0
+keywords:
+  - mathematics
+  - study-notes
+  - undergraduate-mathematics
+  - chinese
+  - pdf-library
+  - math-education
+  - tianjin-university
+  - open-education
+abstract: "A Chinese undergraduate mathematics guide and associated PDF reading collection."

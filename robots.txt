@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zhouyi-xiaoxiao.github.io/my-math-notes/sitemap.xml

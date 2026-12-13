@@ -1,0 +1,13 @@
+# Tianjin University Mathematics Notes
+> A Chinese undergraduate mathematics guide with a PDF collection and a PDF.js-based reader entry point.
+
+## Entry points
+- `index.html` is the repository landing page and redirects to the guide reader.
+- `PDFs/` contains the published study materials.
+- `web/` and `build/` contain PDF.js viewer assets.
+
+## Scope
+The repository README identifies the project as a guide for Tianjin University mathematics undergraduates.
+
+## Related
+Author: https://zhouyixiaoxiao.com/ . Related study projects include https://github.com/zhouyi-xiaoxiao/tutorials.zhouyixiaoxiao.com and https://github.com/zhouyi-xiaoxiao/revision-notes-kit.
